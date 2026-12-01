@@ -20,13 +20,14 @@
         <h2 class="route-dialog-title" id="route-dialog-title">Как доехать из Яхромы</h2>
         <button class="route-dialog-close" type="button" aria-label="Закрыть видео" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
       </div>
-      <video class="route-dialog-video" controls playsinline preload="none" width="720" height="1280" poster="img/photos/route-yakhroma.jpg" aria-label="Видеомаршрут до проката ZSKI из Яхромы"></video>
+      <video class="route-dialog-video" controls playsinline preload="none" width="848" height="464" poster="img/photos/route-yakhroma.jpg" aria-label="Видеомаршрут до проката ZSKI из Яхромы"></video>
       <p class="route-dialog-error" role="status" hidden>Не удалось загрузить видео. Попробуй открыть или скачать ролик по кнопке ниже.</p>
       <div class="route-save">
-        <a class="route-download" download="ZSKI-kak-doehat-iz-Yahromy.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать ролик · 8,3 МБ</a>
-        <p class="route-save-note">Сохрани заранее и смотри без интернета.<br>MP4 · 1:38</p>
+        <a class="route-download" download="ZSKI-kak-doehat-iz-Yahromy.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать ролик · 5,0 МБ</a>
+        <p class="route-save-note">Сохрани заранее и смотри без интернета.<br>MP4 · 0:43</p>
       </div>`;
     const video = dialog.querySelector("video");
+    video.poster = card.querySelector("img")?.src || video.poster;
     const connection = navigator.connection;
     const lite = connection?.saveData || matchMedia("(max-width: 767px)").matches ||
       /(^|-)(2g|3g)$/.test(connection?.effectiveType || "") ||

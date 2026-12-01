@@ -9,7 +9,7 @@
   * из src/layout/*.html (шапка <head>, меню, подвал) и src/pages/*.html (содержимое <main>
     с заголовком-описанием в начале файла) собирает index.html, prices.html, service.html,
     slopes.html, contacts.html, clients.html в корне;
-  * прайс, таблицу SKI-сервиса, рейтинг и ссылки на мессенджеры предрендерит
+  * прайс, таблицу SKI-сервиса, рейтинг предрендерит
     из js/data.js (src/render.mjs, нужен node);
   * проставляет штамп сборки BUILD (ГГГГММДДЧЧММ, UTC) в ?v=BUILD у css/js/шрифтов и
     в VERSION сервис-воркера sw.js — так браузеры и сервис-воркер не держат старые файлы;
@@ -68,8 +68,6 @@ def fill_data(html: str, data) -> str:
     for attr, value in (("data-rating", data["rating"]["value"]), ("data-rating-count", data["rating"]["count"])):
         html = re.sub(r'(<span\b[^>]*\b' + attr + r'(?=[\s>])[^>]*>).*?(</span>)',
                       lambda m: m.group(1) + escape(value) + m.group(2), html, flags=re.S)
-    for kind, url in data["messengerLinks"].items():
-        html = html.replace("{{" + kind.upper() + "_URL}}", escape(url, quote=True))
     html = html.replace("{{RENTAL_CASH_DEPOSIT}}", escape(data["cashDeposit"]))
     for key, value in data["owner"].items():
         html = html.replace("{{OWNER_" + key + "}}", escape(value, quote=True))

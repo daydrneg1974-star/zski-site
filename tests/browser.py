@@ -88,46 +88,14 @@ with sync_playwright() as p:
                 q.locator('[data-v="' + level + '"]').click()
                 q.locator('[data-v="' + days + '"]').click()
                 assert str(daily * int(days)) in q.locator(".res-total").inner_text().replace("\u00a0","").replace(" ","")
-                assert "?text=" not in q.locator('[data-messenger="telegram"]').get_attribute("href")
-                assert "?text=" not in q.locator('[data-messenger="max"]').get_attribute("href")
-                q.locator("[data-copy-quiz]").click()
-                assert "ZSKI" in q.locator("[data-quiz-message]").input_value()
                 q.locator(".quiz-again").click()
-    passed("18 сочетаний квиза, перезапуск и копирование")
+    passed("18 сочетаний квиза, перезапуск")
 
-    requests = []
-    response = {"status":200,"message":"Почтовый сервер принял сообщение.","reference":"test-reference"}
-    def api(route):
-        requests.append(route.request.post_data)
-        route.fulfill(status=response["status"], json=response)
-    context.route("**/api/contact.php", api)
     page.goto(URL + "/contacts.html")
-    form = page.locator("form.cb")
-    form.locator('[name="name"]').fill("Тест")
-    form.locator('[name="phone"]').fill("+79991234567")
-    form.locator('button[type="submit"]').dblclick()
-    expect(page.locator("[data-form-status]")).to_contain_text("принял")
-    assert len(requests) == 1
-    expect(form.locator('[name="name"]')).to_have_value("")
-    for status in [422,429,502]:
-        response = {"status":status,"message":"Тестовая ошибка"}
-        if status == 422:
-            response["errors"] = {"name":"Проверьте имя"}
-        form.locator('[name="name"]').fill("Сохранить")
-        form.locator('[name="phone"]').fill("+79991234567")
-        form.locator('button[type="submit"]').click()
-        expect(page.locator("[data-form-status]")).to_contain_text("Тестовая ошибка")
-        expect(form.locator('[name="name"]')).to_have_value("Сохранить")
-    context.unroute("**/api/contact.php", api)
-    context.route("**/api/contact.php", lambda r: r.abort())
-    form.locator('button[type="submit"]').click()
-    expect(page.locator("[data-form-status]")).to_contain_text("не подтверждён")
-    expect(form.locator('[name="name"]')).to_have_value("Сохранить")
-    context.set_offline(True)
-    form.locator('button[type="submit"]').click()
-    expect(page.locator("[data-form-status]")).to_contain_text("Нет соединения")
-    context.set_offline(False)
-    passed("форма, двойное нажатие, 422/429/502, сеть и сохранение полей")
+    expect(page.locator("form")).to_have_count(0)
+    expect(page.locator('#feedback a[href="tel:+79919377744"]')).to_be_visible()
+    expect(page.locator('#feedback a[href="tel:+79919377744"]')).to_be_visible()
+    passed("контакты без формы: прямые почта и телефон")
 
     for width in [320,375,390,768,900,1024,1440]:
         page.set_viewport_size({"width":width,"height":740})
@@ -149,7 +117,7 @@ with sync_playwright() as p:
     assert not errors, errors
     context.close()
 
-    # Отказ данных и локального хранилища не отключает меню, галерею или форму.
+    # Отказ данных и локального хранилища не отключает меню, галерею или прямые контакты.
     broken = browser.new_context(viewport={"width":375,"height":812}, service_workers="block")
     broken.route("**/js/data.js?*", lambda r:r.abort())
     tab = broken.new_page()
@@ -161,8 +129,8 @@ with sync_playwright() as p:
     expect(tab.locator("dialog.lightbox")).to_be_visible()
     tab.keyboard.press("Escape")
     tab.goto(URL+"/contacts.html")
-    expect(tab.locator("form.cb")).to_be_visible()
-    passed("отказ data.js: меню, статический прайс, галерея и форма")
+    expect(tab.locator('#feedback a[href="tel:+79919377744"]')).to_be_visible()
+    passed("отказ data.js: меню, статический прайс, галерея и контакты")
     broken.close()
     isolated = browser.new_context(viewport={"width":375,"height":812}, service_workers="block")
     data_source = (ROOT / "js/data.js").read_text() + "\nObject.defineProperty(ZSKI,'rental',{get(){throw Error('test widget failure')}})"
@@ -188,9 +156,9 @@ with sync_playwright() as p:
     passed("повреждённый кеш и запрещённый localStorage: свежая погода")
     nojs=browser.new_context(java_script_enabled=False)
     tab=nojs.new_page();tab.goto(URL+"/contacts.html")
-    assert tab.locator("form.cb").get_attribute("method") == "post"
-    expect(tab.locator("form.cb")).to_be_visible()
+    expect(tab.locator("form")).to_have_count(0)
+    expect(tab.locator('#feedback a[href="tel:+79919377744"]')).to_be_visible()
     nojs.close()
-    passed("форма и прямые контакты без JavaScript")
+    passed("прямые контакты без JavaScript; формы нет")
     browser.close()
 server.shutdown()
