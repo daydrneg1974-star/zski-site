@@ -213,7 +213,7 @@ const burger = $(".burger"), drawer = $(".drawer");
             <circle r="34" fill="#e3241b" opacity=".18"><animate attributeName="r" values="26;40;26" dur="2.4s" repeatCount="indefinite"/></circle>
             <path d="M0 -26 C -14 -26 -22 -16 -22 -6 C -22 10 0 28 0 28 C 0 28 22 10 22 -6 C 22 -16 14 -26 0 -26 Z" fill="#e3241b" stroke="#fff" stroke-width="3"/><circle cy="-6" r="7" fill="#fff"/>
             <text x="42" y="-2" font-family="Unbounded, Manrope, sans-serif" font-weight="800" font-size="22" fill="currentColor">ZSKI</text>
-            <text x="42" y="25" font-family="Manrope, sans-serif" font-weight="700" font-size="20" fill="currentColor">Рядом с СНТ Каменка</text>
+            <text x="42" y="25" font-family="Manrope, sans-serif" font-weight="700" font-size="20" fill="currentColor">Рядом с СНТ Каменка 2</text>
           </g>
         </svg>
         <button type="button" class="btn btn-ghost btn-sm map-load">Открыть карту</button>

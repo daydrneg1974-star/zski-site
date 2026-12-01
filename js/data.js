@@ -34,8 +34,8 @@ window.ZSKI = {
     taxRegistrationDate: "09.11.2026"
   },
   address: {
-    short: "Яхрома, рядом с СНТ Каменка",
-    full: "Московская область, Дмитровский муниципальный округ, Яхрома, рядом с СНТ Каменка",
+    short: "Яхрома, рядом с СНТ Каменка 2",
+    full: "Московская область, Дмитровский муниципальный округ, Яхрома, рядом с СНТ Каменка 2",
     lat: zskiLat, lng: zskiLng,
     yandexMaps: `https://yandex.ru/maps/?${zskiMarker}`,
     yandexRoute: `https://yandex.ru/maps/?rtext=~${zskiDriveLat},${zskiDriveLng}&rtt=auto`,
