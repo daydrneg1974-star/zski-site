@@ -14,6 +14,7 @@ import sys
 import tempfile
 import zipfile
 from publication import public_files
+from spaceweb_analytics import ANALYTICS_FILES, analytics_counter
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -23,6 +24,8 @@ def main():
     parser.add_argument('--output', type=Path)
     parser.add_argument('--production', action='store_true')
     parser.add_argument('--check-only', action='store_true')
+    parser.add_argument('--spaceweb-analytics-counter', type=analytics_counter,
+                        help='Явно включить статистику с согласованным публичным номером счётчика')
     args = parser.parse_args()
     if not args.check_only and not args.output:
         parser.error('--output обязателен для создания ZIP')
@@ -37,6 +40,9 @@ def main():
         command = [sys.executable, '-B', str(ROOT / 'tools/stage.py'), str(stage)]
         if not args.production:
             command += ['--server-preview-url', 'http://zski.ru.swtest.ru']
+        if args.spaceweb_analytics_counter is not None:
+            command += ['--spaceweb-analytics-counter', args.spaceweb_analytics_counter]
+            approved.update(ANALYTICS_FILES)
         subprocess.run(command, check=True, cwd=ROOT)
         files = sorted(p for p in stage.rglob('*') if p.is_file())
         forbidden = {'docs', 'config', 'tests', '.git', '_archive', 'outputs', 'zski-private', '__pycache__'}

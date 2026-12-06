@@ -1,0 +1,14 @@
+/* Общий интерфейс выбора для обычных страниц и отдельного видео-интро. */
+.analytics-settings[hidden],.analytics-choice[hidden]{display:none!important}
+.analytics-settings,.analytics-choice{font:500 14px/1.5 Manrope,Arial,sans-serif;color:#17233a;background:#fff;border:1px solid #bbc7d7;box-shadow:0 6px 28px #10213a26;z-index:300}
+.analytics-settings{position:fixed;left:12px;bottom:12px;max-width:calc(100vw - 24px);border-radius:8px;padding:7px 11px;cursor:pointer}
+.analytics-choice{position:fixed;right:16px;bottom:58px;width:min(540px,calc(100vw - 32px));max-height:calc(100dvh - 90px);overflow:auto;border-radius:14px;padding:20px;box-sizing:border-box}
+.analytics-choice h2{font:700 20px/1.3 Manrope,Arial,sans-serif;margin:0 0 10px;color:#17233a}
+.analytics-choice p{margin:0 0 12px;color:#34445d;font-size:14px}
+.analytics-choice a{color:#075fa7;text-decoration:underline}
+.analytics-actions{display:flex;gap:10px;flex-wrap:wrap}
+.analytics-actions button{flex:1 1 150px;border:1px solid #526882;border-radius:8px;padding:10px 14px;background:#f3f5f9;color:#17233a;font:700 14px/1.4 Manrope,Arial,sans-serif;cursor:pointer}
+.analytics-actions [data-analytics-close]{flex-basis:100%;font-weight:500;background:#fff}
+.analytics-choice :focus-visible,.analytics-settings:focus-visible{outline:3px solid #075fa7;outline-offset:3px}
+@media(max-width:959px){.analytics-settings{bottom:calc(var(--actionbar-height,100px) + 12px)}.analytics-choice{bottom:calc(var(--actionbar-height,100px) + 58px);max-height:calc(100dvh - var(--actionbar-height,100px) - 90px)}}
+body.analytics-intro .analytics-settings{bottom:12px}body.analytics-intro .analytics-choice{bottom:58px;max-height:calc(100dvh - 90px)}
