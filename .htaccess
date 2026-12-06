@@ -1,0 +1,22 @@
+Options -Indexes
+# SpaceWeb / Apache 2.4: reuse public assets between pages.
+# CSS and JS URLs include the build version, so each release gets a fresh copy.
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Content-Security-Policy "base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'none'"
+  <FilesMatch "\.(?:css|js|woff2)$">
+    Header set Cache-Control "public, max-age=604800"
+  </FilesMatch>
+  <FilesMatch "\.(?:png|jpe?g|webp|svg|mp4|webm)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  # Briefly cache public HTML so a prefetched menu page opens without revalidation.
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=60, must-revalidate"
+  </FilesMatch>
+  <Files "sw.js">
+    Header set Cache-Control "no-cache"
+  </Files>
+</IfModule>

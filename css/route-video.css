@@ -19,13 +19,13 @@
 .route-download svg{flex:0 0 20px;width:20px;height:20px}
 .route-download:hover{border-color:#1a6fc4;color:#1a6fc4}
 .route-save-note{margin:9px 0 0;color:#4a5a72;font:400 .875rem/1.5 "Manrope",system-ui,sans-serif}
-.route-dialog{box-sizing:border-box;width:min(450px,calc(100% - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:18px;border:1px solid #c8d3e2;border-radius:24px;background:#edf2f8;color:#0f1b2d;box-shadow:0 24px 80px rgba(0,0,0,.4);font:400 1rem/1.5 "Manrope",system-ui,sans-serif;overflow:auto;overscroll-behavior:contain;color-scheme:light}
+.route-dialog{box-sizing:border-box;width:min(900px,calc(100% - 24px));max-width:none;max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);margin:auto;padding:18px;border:1px solid #c8d3e2;border-radius:24px;background:#edf2f8;color:#0f1b2d;box-shadow:0 24px 80px rgba(0,0,0,.4);font:400 1rem/1.5 "Manrope",system-ui,sans-serif;overflow:auto;overscroll-behavior:contain;color-scheme:light}
 .route-dialog::backdrop{background:rgba(5,12,23,.84);backdrop-filter:blur(5px)}
 .route-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
 .route-dialog .route-dialog-title{margin:0;font:800 1.05rem/1.4 "Manrope",system-ui,sans-serif}
 .route-dialog-close{flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid #c8d3e2;border-radius:50%;background:#fff;color:#0f1b2d;cursor:pointer}
 .route-dialog-close svg{width:20px;height:20px}
-.route-dialog-video{display:block;width:auto;max-width:100%;height:calc(100vh - 270px);height:calc(100dvh - 270px);max-height:560px;min-height:130px;aspect-ratio:9/16;margin:0 auto;border-radius:14px;background:#0b192c;object-fit:contain}
+.route-dialog-video{display:block;width:100%;height:auto;max-height:calc(100vh - 270px);max-height:calc(100dvh - 270px);aspect-ratio:53/29;margin:0 auto;border-radius:14px;background:#0b192c;object-fit:contain}
 .route-dialog .route-save{margin:16px 0 0;text-align:center}
 .route-dialog .route-download{width:100%;box-sizing:border-box}
 .route-dialog-error{margin:12px 0 0;font-size:.875rem;color:#a9211a}

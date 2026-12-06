@@ -1,6 +1,6 @@
 /* Версии меняются сборкой. Новый воркер ждёт закрытия старых вкладок.
    HTML и файлы без версии — сначала сеть. Видео, API и POST идут мимо кеша. */
-const VERSION = "zski-202611251218";
+const VERSION = "zski-202612011608";
 const OWN_CACHE = /^zski-\d{12}$/;
 
 self.addEventListener("activate", (event) => {
@@ -27,7 +27,7 @@ self.addEventListener("fetch", (event) => {
         const saved = await caches.match(request, { ignoreSearch: true });
         if (!saved) return Response.error();
         const text = await saved.text();
-        const note = '<p class="offline-note" id="offline-notice" role="status">Сохранённая версия. Цены и условия могли измениться. Уточните наличие по телефону. Форма отправляется только при подключении к сети.</p>';
+        const note = '<p class="offline-note" id="offline-notice" role="status">Сохранённая версия. Цены и условия могли измениться. Уточните наличие по телефону.</p>';
         return new Response(text.replace(/<body([^>]*)>/i, "<body$1>" + note), {
           status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
         });

@@ -1,4 +1,4 @@
-// Передаёт в build.py прайс, рейтинг, ссылки на маршруты и мессенджеры из js/data.js.
+// Передаёт в build.py прайс, рейтинг, ссылки на маршруты из js/data.js.
 // Разметка должна совпадать с renderPriceList и [data-service] в js/main.js —
 // main.js потом перерисовывает те же блоки теми же данными.
 import { readFileSync } from "node:fs";
@@ -31,11 +31,6 @@ const pricelist = Object.fromEntries(Object.entries(D.rental).map(([k, g]) => [k
 const { yandexNavigator, twoGisRoute, yandexRoute, driveCoordinates } = D.address;
 const rating = { value: D.rating.value, count: new Intl.NumberFormat("ru-RU").format(D.rating.count) };
 const cashDeposit = fmt(D.rentalCashDeposit);
-const phone = D.phoneHref.replace(/\D/g, "");
-const messengerLinks = {
-  whatsapp: `https://api.whatsapp.com/send?phone=${String(D.whatsapp || phone).replace(/\D/g, "")}`,
-  telegram: `https://t.me/${D.telegram || `+${phone}`}`
-};
 const owner = {
   FULL_NAME: D.owner.fullName,
   LEGAL_NAME: `Индивидуальный предприниматель ${D.owner.fullName}`,
@@ -48,4 +43,4 @@ const owner = {
   TAX_AUTHORITY_CODE: D.owner.taxAuthorityCode,
   TAX_REGISTRATION_DATE: D.owner.taxRegistrationDate
 };
-process.stdout.write(JSON.stringify({ pricelist, service, rating, cashDeposit, messengerLinks, owner, driveLinks: { yandexNavigator, twoGisRoute, yandexRoute, driveCoordinates } }));
+process.stdout.write(JSON.stringify({ pricelist, service, rating, cashDeposit, owner, driveLinks: { yandexNavigator, twoGisRoute, yandexRoute, driveCoordinates } }));

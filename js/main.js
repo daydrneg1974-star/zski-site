@@ -7,13 +7,6 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const fmt = (n) => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
-  const phone = (D?.phoneHref || "").replace(/\D/g, "");
-  const messengerLinks = {
-    whatsapp: `https://api.whatsapp.com/send?phone=${String(D?.whatsapp || phone).replace(/\D/g, "")}`,
-    telegram: `https://t.me/${D?.telegram || `+${phone}`}`,
-    max: "https://max.ru/:share"
-  };
-
   /* ---------- Подстановка контактов ---------- */
   init("Подстановка контактов", () => {
     if (!D) return;
@@ -21,17 +14,12 @@
     if (el.dataset.phone !== "link") el.textContent = D.phone;
     if (el.tagName === "A") el.href = D.phoneHref;
   });
-  $$("[data-email]").forEach((el) => { if (el.dataset.email !== "link") el.textContent = D.email; if (el.tagName === "A") el.href = "mailto:" + D.email; });
   $$("[data-address]").forEach((el) => { el.textContent = D.address[el.dataset.address || "short"]; });
   $$("[data-season]").forEach((el) => { el.textContent = D.season; });
   $$("[data-rating]").forEach((el) => { el.textContent = D.rating.value; });
   $$("[data-rating-count]").forEach((el) => { el.textContent = new Intl.NumberFormat("ru-RU").format(D.rating.count); });
   $$("[data-href=yandex]").forEach((a) => (a.href = D.address.yandexMaps));
   $$("[data-price-season]").forEach((el) => (el.textContent = D.priceSeason));
-  $$("[data-messenger]").forEach((a) => {
-    const kind = a.dataset.messenger;
-    if (messengerLinks[kind]) a.href = messengerLinks[kind];
-  });
   });
 
   /* ---------- Меню ---------- */
@@ -225,7 +213,7 @@ const burger = $(".burger"), drawer = $(".drawer");
             <circle r="34" fill="#e3241b" opacity=".18"><animate attributeName="r" values="26;40;26" dur="2.4s" repeatCount="indefinite"/></circle>
             <path d="M0 -26 C -14 -26 -22 -16 -22 -6 C -22 10 0 28 0 28 C 0 28 22 10 22 -6 C 22 -16 14 -26 0 -26 Z" fill="#e3241b" stroke="#fff" stroke-width="3"/><circle cy="-6" r="7" fill="#fff"/>
             <text x="42" y="-2" font-family="Unbounded, Manrope, sans-serif" font-weight="800" font-size="22" fill="currentColor">ZSKI</text>
-            <text x="42" y="25" font-family="Manrope, sans-serif" font-weight="700" font-size="20" fill="currentColor">Рядом с СНТ Каменка</text>
+            <text x="42" y="25" font-family="Manrope, sans-serif" font-weight="700" font-size="20" fill="currentColor">Рядом с СНТ Каменка 2</text>
           </g>
         </svg>
         <button type="button" class="btn btn-ghost btn-sm map-load">Открыть карту</button>
@@ -304,7 +292,6 @@ const burger = $(".burger"), drawer = $(".drawer");
   init("Квиз «Какой комплект вам нужен»", () => {
     if (!D) return;
   $$("[data-quiz]").forEach((q) => {
-    let message = "";
     const ans = {}, steps = $$(".quiz-step", q), res = $(".quiz-result", q), bar = $(".quiz-progress i", q);
     const show = (n, moveFocus = false) => {
       steps.forEach((s) => (s.hidden = +s.dataset.step !== n));
@@ -326,33 +313,10 @@ const burger = $(".burger"), drawer = $(".drawer");
       $(".res-title", q).textContent = `${set.name} + защита · ${ans.level === "new" ? "новичок" : ans.level === "mid" ? "уверенный" : "опытный"}`;
       $(".res-list", q).innerHTML = items.map((i) => `<li><span>${i.name}</span><b>${new Intl.NumberFormat("ru-RU").format(i.price)} ₽</b></li>`).join("") + `<li class="tip">${tips[ans.level]}</li>`;
       $(".res-total", q).innerHTML = `<small>${plural(days, "день", "дня", "дней")}${days >= 3 ? " и больше" : ""}</small> ${new Intl.NumberFormat("ru-RU").format(perDay * days)}&nbsp;₽${days >= 3 ? " <small>от</small>" : ""}`;
-      message = [
-        "Здравствуйте! Подобрал комплект на сайте ZSKI.",
-        ...items.map((i) => `• ${i.name}`),
-        `Срок — ${plural(days, "день", "дня", "дней")}${days >= 3 ? " и больше" : ""}.`,
-        `Предварительная стоимость — ${days >= 3 ? "от " : ""}${fmt(perDay * days)}.`,
-        "Подскажите, пожалуйста, что есть в наличии."
-      ].join("\n");
-      $$("[data-messenger]", res).forEach((a) => {
-        const kind = a.dataset.messenger;
-        const url = new URL(messengerLinks[kind]);
-        if (kind === "whatsapp") url.searchParams.set("text", message);
-        a.href = url.href;
-      });
-      const prepared = $("[data-quiz-message]", res);
-      if (prepared) prepared.value = message;
     };
     const plural = (n, a, b, c) => { const m = n % 100, l = n % 10; return n + " " + (m > 10 && m < 20 ? c : l === 1 ? a : l > 1 && l < 5 ? b : c); };
     q.addEventListener("click", (e) => {
       const b = e.target.closest("button[data-k]"); if (b && !b.closest(".quiz-step").hidden) { ans[b.dataset.k] = b.dataset.v; const n = +b.closest(".quiz-step").dataset.step + 1; if (n === 4) build(); show(n, true); return; }
-      if (e.target.closest("[data-copy-quiz]")) {
-        const text = $("[data-quiz-message]", q);
-        text.hidden = false;
-        text.focus(); text.select();
-        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(message)
-          .then(() => { $("[data-copy-status]", q).textContent = "Текст скопирован."; })
-          .catch(() => { $("[data-copy-status]", q).textContent = "Выделенный текст можно скопировать."; });
-      }
       if (e.target.closest(".quiz-again")) { Object.keys(ans).forEach((k) => delete ans[k]); show(1, true); }
     });
     show(1);
