@@ -1,0 +1,14 @@
+/* Keep enlarged text in the viewport without hiding content. */
+@media(max-width:479px){
+  body{overflow-wrap:anywhere}
+  .grid,.contact-grid,.cta-band,.start-inner{grid-template-columns:minmax(0,1fr)}
+  .grid>*,.contact-grid>*,.cta-band>*,.route-card-copy{min-width:0}
+  .cta-band{padding:clamp(20px,6vw,38px)}
+  .btn,.pill,.hours strong,.price-table.service td:nth-child(n+2){white-space:normal}
+  .actionbar{max-width:100vw}
+  .start-inner{width:100%;min-width:0}
+  .start .drive-links .btn,.start .route-card{max-width:100%}
+  .hud-bottom .hint{width:max-content;max-width:100%;white-space:normal;text-align:center}
+}
+/* Hold the same line breaks before and after the font swap on desktop. */
+@media(min-width:960px){#slopes-page-head .lead{max-width:46em}}

@@ -1,0 +1,5 @@
+[data-service] .price-table.service tbody tr[hidden] { display: none }
+@media (max-width: 640px) {
+  [data-service] .price-table.service td.service-price-empty { display: none }
+  [data-service] .price-table.service .service-price-single td:nth-child(n+2):not(.service-price-empty) { grid-column: 1 / -1 }
+}

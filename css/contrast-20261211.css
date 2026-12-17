@@ -1,0 +1,12 @@
+/* Darker accent text on light cards; preserve hero and dark-band colors. */
+:root{--accent-text:#aa2119;--ice-text:#155a9b}
+.eyebrow,.pill{color:var(--accent-text)}
+.band-navy .pill{color:#ffb1a9}
+.facts span{color:var(--ice-text)}
+.band-navy .facts span{color:#7cc8ff}
+.skip{background:var(--accent-text)}
+/* Text stays readable over pale snow and along the bright end of CTA panels. */
+.gallery figcaption,.album figcaption{background:rgba(11,18,32,.86);opacity:1}
+.cta-band{background:linear-gradient(120deg,var(--navy),#184d83 60%,#15558b)}
+.cta-band::before{background:radial-gradient(circle,rgba(255,255,255,.06),transparent 65%)}
+footer :is(a,button):focus-visible,.hero :is(a,button):focus-visible,.cta-band :is(a,button):focus-visible{outline-color:#9cdbff}

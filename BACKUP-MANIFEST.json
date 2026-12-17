@@ -1,0 +1,676 @@
+{
+  "files": {
+    "404.html": {
+      "bytes": 1445,
+      "sha256": "93af06300e5149e57e5ea6bb50b165753b4df145dbc1c1ffbba1a802a7e09379",
+      "status": 200
+    },
+    "clients.html": {
+      "bytes": 18949,
+      "sha256": "f7f3e6391a27f616a35f538322a46663e69af5e2985c4778511284334783026f",
+      "status": 200
+    },
+    "contacts.html": {
+      "bytes": 22036,
+      "sha256": "17d131ac04c0d5388b47376178a0aa04012ef7e50b6586a47927b13176287d7d",
+      "status": 200
+    },
+    "index.html": {
+      "bytes": 40467,
+      "sha256": "023fa584a108e32ba3bc16f824050297442b1f363e1129e318e4d912700dab6a",
+      "status": 200
+    },
+    "intro-3d.html": {
+      "bytes": 2963,
+      "sha256": "60baf4b7bae07af74c84c597d06e348d6ee326f5e128102fa5541fd25481c4e9",
+      "status": 200
+    },
+    "intro.html": {
+      "bytes": 9766,
+      "sha256": "6a3a85a66b1ceb61415e34ed46777c56059133cc8689a2d6669163a6ab79b5dc",
+      "status": 200
+    },
+    "prices.html": {
+      "bytes": 21860,
+      "sha256": "7191e00b60825d1a06d7bf92f073029ad29584c1e9e16391eca079a12a0227d4",
+      "status": 200
+    },
+    "robots.txt": {
+      "bytes": 61,
+      "sha256": "b04d659523e9309ad44b74f5a63863eb1ddc3fdb240fa0a22ee86f8734f01d7e",
+      "status": 200
+    },
+    "service.html": {
+      "bytes": 24388,
+      "sha256": "62e3234447b5b4b5d96f8ff41b70699589433c72292912c8780eba56f3dd2d8a",
+      "status": 200
+    },
+    "sitemap.xml": {
+      "bytes": 463,
+      "sha256": "33fa94643c5dcf42efaf84fcaf88b84bda5a1c010fa35498a85c588cb39d7b24",
+      "status": 200
+    },
+    "slopes.html": {
+      "bytes": 21614,
+      "sha256": "0ea09de05caf7999bedf0653fec6da8873e28a5df6346204f6e14d46d615ed7d",
+      "status": 200
+    },
+    "css/analytics-20261210-stats2.css": {
+      "bytes": 1588,
+      "sha256": "5598b23ffe5b49679463b889d7fa88b1c89fc39e3d140cacd0898b5df6a2cae9",
+      "status": 200
+    },
+    "css/contrast-20261211.css": {
+      "bytes": 768,
+      "sha256": "4126c98210040a466a82e1e9843b9be596d78e15ccabaa2ae91a6ccd29568c6e",
+      "status": 200
+    },
+    "css/intro-3d-r1210.css": {
+      "bytes": 5302,
+      "sha256": "36baf49aa36d4b188e561ad34afa74da67081c3f843b16ce32a838b1da2b104c",
+      "status": 200
+    },
+    "css/intro-3d-start-20261210.css": {
+      "bytes": 232,
+      "sha256": "86d6ab8bcbef094df8792798bcc3af97a42065abdf3be54ad064cbbb3a2c4301",
+      "status": 200
+    },
+    "css/intro-zski-20261207.css": {
+      "bytes": 16734,
+      "sha256": "8911b426c5fa06ca59da5eadb306fb439baa1a7a11707cf77a2d2498d0803a64",
+      "status": 200
+    },
+    "css/route-video.css": {
+      "bytes": 3898,
+      "sha256": "2f3f84fe0478fdd0f01d20720f232f376051a5c6083c307846eca764fd5fe30e",
+      "status": 200
+    },
+    "css/service-prices-20261213.css": {
+      "bytes": 308,
+      "sha256": "9da84896e2dd0dbb1bfe7f407007bcf4f7f4003d781c541e1e68e5535c3eae9e",
+      "status": 200
+    },
+    "css/small-screen-20261211.css": {
+      "bytes": 763,
+      "sha256": "49035744194aa475f84f5425ff1cb7558534fa263fa4f1b1490a03790dd58dae",
+      "status": 200
+    },
+    "css/style-zski-20261207.css": {
+      "bytes": 32298,
+      "sha256": "32cfd2457c5c769787f01d9cc08d6604ecbc5824432f334ed0825027f48836b4",
+      "status": 200
+    },
+    "css/video-exit-20261210.css": {
+      "bytes": 2050,
+      "sha256": "be65460f91a61c4adf31046e450eff8fd0b561438751164ac487ac20e20d8539",
+      "status": 200
+    },
+    "fonts/fonts.css": {
+      "bytes": 6687,
+      "sha256": "d66338fcbf2467d7aef364567b35b8cc846eeb4295abfe4c9dfbccdea49f8ae2",
+      "status": 200
+    },
+    "fonts/manrope-500-cyrillic.woff2": {
+      "bytes": 7396,
+      "sha256": "3c79c1c3a8f4cb1e60cf1645a59b288eeeff9a314e3ce87e0946597db62a3090",
+      "status": 200
+    },
+    "fonts/manrope-700-cyrillic.woff2": {
+      "bytes": 7348,
+      "sha256": "2d3d4b351ca7f3a4a8e6976a1272f6816cf59d830526cdf88021876f44f0e357",
+      "status": 200
+    },
+    "fonts/unbounded-800-cyrillic.woff2": {
+      "bytes": 12440,
+      "sha256": "c197c9ff6f13ac60f239aec60209eab96fff09d5e030f2236ea92fafbd032738",
+      "status": 200
+    },
+    "img/apple-touch-icon.png": {
+      "bytes": 41671,
+      "sha256": "c41d05118983a18c61bcef238894bbe3cebaffd40dcf6635e212f168feee0e6f",
+      "status": 200
+    },
+    "img/favicon-64.png": {
+      "bytes": 9783,
+      "sha256": "5377797db8d6d7cc3782cfee9c407440ee1f8aeefa95285d4248f579ab58fd63",
+      "status": 200
+    },
+    "img/logo-240.webp": {
+      "bytes": 21274,
+      "sha256": "3aefbacefc7f8f4a171c663f1736e9ff03abd01e6408a843ed2ad8ecf73dcb32",
+      "status": 200
+    },
+    "img/logo.png": {
+      "bytes": 6498,
+      "sha256": "b0c8d14befbee83235a208744fed2ee3780fe3915bd396e5c23b0c0eec1b89e9",
+      "status": 200
+    },
+    "img/photos/bindings.jpg": {
+      "bytes": 160485,
+      "sha256": "03becb817aec59f3503b7bc6ff35177737328f275b7986855fb800dc50a85d18",
+      "status": 200
+    },
+    "img/photos/bindings.webp": {
+      "bytes": 66178,
+      "sha256": "357de7aa660257ff2b600c4bdba892c63f1752b562e7b2b25a27aa2fb02d9269",
+      "status": 200
+    },
+    "img/photos/helmets.jpg": {
+      "bytes": 179987,
+      "sha256": "2746e1b1597c3975aebe4db9e4b439f7c8d835c9df2dabf3049902899de139ff",
+      "status": 200
+    },
+    "img/photos/helmets.webp": {
+      "bytes": 81254,
+      "sha256": "1a823b3a6972212b212aa9fd36b345cc7cf035ed2f520fdf33c2f36a5e1e468f",
+      "status": 200
+    },
+    "img/photos/hero-freeride.jpg": {
+      "bytes": 144903,
+      "sha256": "c3915db33765c5d3b082aadbb25a008ef12ee03e6d6ff5aa15a8f73766a120e8",
+      "status": 200
+    },
+    "img/photos/hero-freeride.webp": {
+      "bytes": 55674,
+      "sha256": "cab4ced19104f30a3c6add88c06ebe27670163c373c75fa975135393a29c1ec5",
+      "status": 200
+    },
+    "img/photos/hero-skier.jpg": {
+      "bytes": 163098,
+      "sha256": "96895cd033c0be584498b4dc8db8652195549566f717594b376e05739ed67cfb",
+      "status": 200
+    },
+    "img/photos/intro-poster-portrait.webp": {
+      "bytes": 96754,
+      "sha256": "0470dbd5e1a61c9b4ca949c1f2aebe3b98fd8876fa6cf67c5c52294ea9141ca3",
+      "status": 200
+    },
+    "img/photos/intro-poster.webp": {
+      "bytes": 88856,
+      "sha256": "c522bd70697b53e57e594b494e126fd6faa11f5bf0fd440e0131578cc638a931",
+      "status": 200
+    },
+    "img/photos/kids-boots.jpg": {
+      "bytes": 140530,
+      "sha256": "d1b579d36f2a4912bcc450648ab03f4d667d5dd6e7621d3c042073f34c8f905a",
+      "status": 200
+    },
+    "img/photos/kids-boots.webp": {
+      "bytes": 52636,
+      "sha256": "a7154d6f45499314dc310e692896653d3d5f8bd33b83456375a425deaeac386d",
+      "status": 200
+    },
+    "img/photos/rental-bench-20261210.jpg": {
+      "bytes": 193430,
+      "sha256": "4fd51842ec8532432139ec0283e97424b8c128dc50a16ca386be8e9679228b70",
+      "status": 200
+    },
+    "img/photos/rental-bench-20261210.webp": {
+      "bytes": 130916,
+      "sha256": "d211f715d77e2f8b98b91d53537a528946edbfea8fa66c2fbc6e8ef6c62129e6",
+      "status": 200
+    },
+    "img/photos/rental-boards-20261210.jpg": {
+      "bytes": 228314,
+      "sha256": "d1bc796bba6ad274d5838b58fcab85327b84474d12ca8fcfe6bc38ac9e1c6a20",
+      "status": 200
+    },
+    "img/photos/rental-boards-20261210.webp": {
+      "bytes": 167492,
+      "sha256": "d2e96c58ccf584253537594b9fb58db098185bd1c805e394d76afc8292aba9b4",
+      "status": 200
+    },
+    "img/photos/rental-boots-20261210.jpg": {
+      "bytes": 274600,
+      "sha256": "5a447f4e6b32715e87177facf0475b5295c09306513aa16c3932761a5f1737e6",
+      "status": 200
+    },
+    "img/photos/rental-boots-20261210.webp": {
+      "bytes": 211052,
+      "sha256": "90e9326324bf97132eb8486b18b03afef8d9fa1066b052fb0d3401421359275d",
+      "status": 200
+    },
+    "img/photos/rental-counter-20261210.jpg": {
+      "bytes": 168059,
+      "sha256": "90aa2a692eab0b5f3070a4992ae8b54905b39fcb59a45eddc2b348c3bf3586aa",
+      "status": 200
+    },
+    "img/photos/rental-counter-20261210.webp": {
+      "bytes": 129674,
+      "sha256": "e4647f2c763bbcaf29bd69ec1570e3850b7e8ffa69b99d4e2dcfdaab29275963",
+      "status": 200
+    },
+    "img/photos/rental-facade-20261210.jpg": {
+      "bytes": 176196,
+      "sha256": "d2dfad56c5b8cb393f58953810ff3cb7edaa8de53545ab6a692ca88cb844b48e",
+      "status": 200
+    },
+    "img/photos/rental-facade-20261210.webp": {
+      "bytes": 134170,
+      "sha256": "207728b164835ace1deaeecc2443982b58f92c2deae2c271796283b93fb77156",
+      "status": 200
+    },
+    "img/photos/rental-facade-welcome-20261210.jpg": {
+      "bytes": 249289,
+      "sha256": "6f692328b00637bbe49d60725abf1e65f1b1f47566876e53e1c06877d2502b74",
+      "status": 200
+    },
+    "img/photos/rental-facade-welcome-20261210.webp": {
+      "bytes": 139052,
+      "sha256": "b200ae67437db067d38c29079184a743318aa170e467c8c9a92498cffb75f854",
+      "status": 200
+    },
+    "img/photos/rental-fitting-20261210.jpg": {
+      "bytes": 178078,
+      "sha256": "424e6d6358a2778b74cad02627a516e5f81d51531d9ead99acc8478c42cc51ad",
+      "status": 200
+    },
+    "img/photos/rental-fitting-20261210.webp": {
+      "bytes": 115240,
+      "sha256": "a735432a4e57e9599863663d569d1c7eca99a803b4d35786a2e0d41c26c1c9f2",
+      "status": 200
+    },
+    "img/photos/rental-hall-20261210.jpg": {
+      "bytes": 166467,
+      "sha256": "cd5f5533fc9f90d543a76bdfaba57301fd6fa4c9d695a59c8cf8b4895ab53c13",
+      "status": 200
+    },
+    "img/photos/rental-hall-20261210.webp": {
+      "bytes": 124936,
+      "sha256": "3a0a158d28b511e55e49a884293a2c386931eed832ef12f9edfc992ed25e7215",
+      "status": 200
+    },
+    "img/photos/rental-skis-20261210.jpg": {
+      "bytes": 358037,
+      "sha256": "f87e75a581855359600dae490393247d80b5c2cb752132485b1d8e6b45a64c4e",
+      "status": 200
+    },
+    "img/photos/rental-skis-20261210.webp": {
+      "bytes": 306654,
+      "sha256": "f99db834306fec9232d8f0d9615fa6b7a14c1721d31429b5810ef5d36d7d66c5",
+      "status": 200
+    },
+    "img/photos/rental-wall-20261210.jpg": {
+      "bytes": 189452,
+      "sha256": "be23081ef3da29ace88abccc650c31a5cf88f5e35de0ab76c7d5b207ca2b88be",
+      "status": 200
+    },
+    "img/photos/rental-wall-20261210.webp": {
+      "bytes": 127110,
+      "sha256": "2df83b4dc1dca3f88f4e89f7ba53d4643ee1107bcee39278769c5d734f8e43db",
+      "status": 200
+    },
+    "img/photos/resort-stepanovo.jpg": {
+      "bytes": 75195,
+      "sha256": "2fcaa82c79f0809ce3fcfd12cda1697a96cdc894c241cb7d3a33ab47561dd486",
+      "status": 200
+    },
+    "img/photos/resort-stepanovo.webp": {
+      "bytes": 31378,
+      "sha256": "f25912ac94d50fefc2ad7b7af5b4cbc49333b77de5f532a7e03dd94a8294382d",
+      "status": 200
+    },
+    "img/photos/resort-volen.jpg": {
+      "bytes": 120950,
+      "sha256": "1fca08f4e8371c660bae89deea4a58518fff28951bc210698a334be14c5d055b",
+      "status": 200
+    },
+    "img/photos/resort-volen.webp": {
+      "bytes": 62256,
+      "sha256": "d143e4c5eedfd15050a949640a99578c69a4b6173df6e2850521b9ee8800517d",
+      "status": 200
+    },
+    "img/photos/route-yakhroma.jpg": {
+      "bytes": 74025,
+      "sha256": "85d4a8f5db98d030463c183f2bee06926a3766677e29b28929daf983bed51ac8",
+      "status": 200
+    },
+    "img/photos/service-machine.jpg": {
+      "bytes": 233750,
+      "sha256": "d44c6f349cc26ad6398e6e1547120be0fac79b69409330d0185e89c6bf9fcc11",
+      "status": 200
+    },
+    "img/photos/service-machine.webp": {
+      "bytes": 128266,
+      "sha256": "2142f64fbba624c58702475937236f6e6917b1ab9ce2230d722dd27b6b248ac6",
+      "status": 200
+    },
+    "img/photos/service-room.jpg": {
+      "bytes": 255441,
+      "sha256": "78f845d2396e4aec81168662b30f98c33dc7e1ab18b670cae3caa2b99c253828",
+      "status": 200
+    },
+    "img/photos/service-room.webp": {
+      "bytes": 146738,
+      "sha256": "0eb557bc560eec5960f996315832d9e94d4de0b9c7a23d405748ac0de42cc8c0",
+      "status": 200
+    },
+    "img/photos/slope-kids.jpg": {
+      "bytes": 208421,
+      "sha256": "247cbd629df752dec3bcb39a8d2820234f87e8f30c7038a9f9d6cacafaaa0e6a",
+      "status": 200
+    },
+    "img/photos/slope-kids.webp": {
+      "bytes": 116272,
+      "sha256": "6ac8dac78e1d8b60101d5559d4398556ddc0e8495807205c56b005b33e622746",
+      "status": 200
+    },
+    "img/photos/slopes-forest.jpg": {
+      "bytes": 66430,
+      "sha256": "a61a6ed100e9900a68c37c5e2983e78516d820976038ec78d16a234defab1b16",
+      "status": 200
+    },
+    "img/photos/slopes-forest.webp": {
+      "bytes": 37882,
+      "sha256": "a8326764350e3b1bf35b37df3005e3cc1857bba7bf32be44bf12d2f80cff80fb",
+      "status": 200
+    },
+    "img/photos/slopes-lift.jpg": {
+      "bytes": 102979,
+      "sha256": "cf8cec3712357cc9ac4582be432457627eaa2229d445b22216ed6e7e5c2500d3",
+      "status": 200
+    },
+    "img/photos/slopes-lift.webp": {
+      "bytes": 57254,
+      "sha256": "8eab4816fb87554ca292b279996da0721f662bfdc651667fa8fc611b1d6b0bfa",
+      "status": 200
+    },
+    "img/photos/slopes-resort.jpg": {
+      "bytes": 168908,
+      "sha256": "20f6e0ad1b05699e976b17fb0722fe6442b05ce3b656deaf720f12e07e085af7",
+      "status": 200
+    },
+    "img/photos/slopes-resort.webp": {
+      "bytes": 104958,
+      "sha256": "2e44e63474690e3faf33c1a819f016e408c666099f0703d4be51120edf5d7297",
+      "status": 200
+    },
+    "img/photos/slopes-riders.jpg": {
+      "bytes": 130949,
+      "sha256": "f59572dd63864f6be7f723cbb02813ddfd8901b822e90f7f096759700d748eb8",
+      "status": 200
+    },
+    "img/photos/slopes-riders.webp": {
+      "bytes": 104106,
+      "sha256": "16a98ee04e21fb3377ca42d9e492b511eaa5a91f0e8d4fd98dac7c8591315bbd",
+      "status": 200
+    },
+    "img/photos/slopes-snowfall.jpg": {
+      "bytes": 41898,
+      "sha256": "448532b5e6f0fb0a5efd733b978c9ecf6239b6b2ef8b89068c376a3fe674db15",
+      "status": 200
+    },
+    "img/photos/slopes-snowfall.webp": {
+      "bytes": 17688,
+      "sha256": "3223ae05a3e52e6f246270c75771ec40b35df08429e0288f92c8a76dd6971d71",
+      "status": 200
+    },
+    "img/photos/technician-2.jpg": {
+      "bytes": 230518,
+      "sha256": "8248034a1bb25d42ef2803fc9e9f5a54591ea6c5e547beae148433ac65c2672f",
+      "status": 200
+    },
+    "img/photos/technician-2.webp": {
+      "bytes": 121046,
+      "sha256": "e5a646b443be1b56f3013ed16d1913c70188fa1ae20545a7f6ebebe6e5cb9d65",
+      "status": 200
+    },
+    "img/photos/technician.jpg": {
+      "bytes": 213588,
+      "sha256": "057b532847533ca0ed634cd7a04244a5ac99161f0a8b8c17c48a0deb7e2c3e6d",
+      "status": 200
+    },
+    "img/photos/technician.webp": {
+      "bytes": 107700,
+      "sha256": "d01e043ea247027262bcd59c55cc681f0c05565e7b4bdabdf9bbd490a9334b5d",
+      "status": 200
+    },
+    "img/photos/video-ski-care.jpg": {
+      "bytes": 82632,
+      "sha256": "378ab401b75ded3b765f793d7d57fe2ec895a31b14c52c83617f9788e4a2ce23",
+      "status": 200
+    },
+    "img/photos/video-volen-stepanovo.jpg": {
+      "bytes": 41907,
+      "sha256": "1be30ced71f110741c387957e4217a55d16565978d3bfd1d2e2cc6a0a714c775",
+      "status": 200
+    },
+    "img/photos/video-yahroma.jpg": {
+      "bytes": 83313,
+      "sha256": "5777b579bb784ae563550e74f26d23ba77da8ed5ef262daa6340c8acd8f38f7f",
+      "status": 200
+    },
+    "js/analytics-20261210-stats2.js": {
+      "bytes": 7046,
+      "sha256": "98676b2665aea5e788721b64e89a987a0127083f74aa743e526902cf6d0a7934",
+      "status": 200
+    },
+    "js/analytics-20261213-route1.js": {
+      "bytes": 7181,
+      "sha256": "1204b4de5403d20a809e3a806666e7656f5c701a96a3f4620d0acc86fb1f13b6",
+      "status": 200
+    },
+    "js/analytics-config-20261210-prod.js": {
+      "bytes": 366,
+      "sha256": "127ca70da8c45fd288bbb4cda3bb416855a51187bbb1852fbe9b6ca4579210f1",
+      "status": 200
+    },
+    "js/connectivity.js": {
+      "bytes": 901,
+      "sha256": "7c4a61c22d63c850c5dda14ea39af6545cc7c8b43f44061c80ec39b33659d3c4",
+      "status": 200
+    },
+    "js/data.js": {
+      "bytes": 11332,
+      "sha256": "a3c1a79ee610090f5f9acf29aee4cd375aacedd9251a7b3fe215c003572f815e",
+      "status": 200
+    },
+    "js/drive-links.js": {
+      "bytes": 1886,
+      "sha256": "a19eff26e3057ca5b1a71afb547ec76c6c86e83eb694345f83346107b34d0cc4",
+      "status": 200
+    },
+    "js/gallery.js": {
+      "bytes": 3760,
+      "sha256": "c9d0f3dfd291a5391ed80b00d8f8b3e8560a5670150b1089feee277f81ba6728",
+      "status": 200
+    },
+    "js/hours-zski-20261207.js": {
+      "bytes": 3157,
+      "sha256": "a05f4e44023372fa6693e0a34de81a4fecbc55727395ec39759e31adee994d38",
+      "status": 200
+    },
+    "js/intro-3d-r1210.js": {
+      "bytes": 27130,
+      "sha256": "4bf978c651d5df0dd4a5522c855540c0d231bf63c5ec6830800f4211ccc23dc3",
+      "status": 200
+    },
+    "js/intro-zski-20261207.js": {
+      "bytes": 32713,
+      "sha256": "428a613bb7f7bf9ac2284583f135dc4e070f30f52edf425cccb0df9a0adf8c86",
+      "status": 200
+    },
+    "js/main.js": {
+      "bytes": 21204,
+      "sha256": "8dd5eefff568ed20aaf04953dad0c3258db52d3684cce7efaf177562132c739b",
+      "status": 200
+    },
+    "js/route-video.js": {
+      "bytes": 4782,
+      "sha256": "2bbbc184046e1e965a063820661eecf06794ac3bdcdc6ba87e4cd3c34a6900c0",
+      "status": 200
+    },
+    "js/service-prices-20261213.js": {
+      "bytes": 787,
+      "sha256": "4d61d2e0ec8198b1272bcb4e708c62c4b68a5b411f21c4e458d386ca79719686",
+      "status": 200
+    },
+    "js/vendor/three.module.min.js": {
+      "bytes": 671769,
+      "sha256": "64906ac78a361fcdec62e6d6f3ee8e54c1410d4858b43d8a6dd74ee417bf3b8f",
+      "status": 200
+    },
+    "js/video-exit-20261210.js": {
+      "bytes": 5017,
+      "sha256": "c9e31ea73f59329f1cc51b812e71ec558d2a3b413001bfad0bae5c954a19ce24",
+      "status": 200
+    },
+    "video/clips/route-yakhroma-480.mp4": {
+      "bytes": 5019024,
+      "sha256": "fc6184367fabb3ddb351d5445105061cfe4807db1c678127f240a4617568b326",
+      "status": 200
+    },
+    "video/clips/route-yakhroma.mp4": {
+      "bytes": 8953746,
+      "sha256": "ec1c12044add86e209b17acefd3027202c9b3e1d795ee3fe914d4f37d6c6c5c2",
+      "status": 200
+    },
+    "video/clips/ski-care-480.mp4": {
+      "bytes": 15997865,
+      "sha256": "08edbd4b5f13baefa32364c111bbe323f48d141178841a460b3e7895db84a9c9",
+      "status": 200
+    },
+    "video/clips/ski-care.mp4": {
+      "bytes": 31542253,
+      "sha256": "aa171408fbf32ce5ab5d0c90470a61d25853a566a4be56f6b5c7f3a09a3d570e",
+      "status": 200
+    },
+    "video/clips/volen-stepanovo-480.mp4": {
+      "bytes": 5886701,
+      "sha256": "27bd6bc0fbebc195eda379bfeb085f044403d82a19e4766e17de0fe90aa8cc05",
+      "status": 200
+    },
+    "video/clips/volen-stepanovo.mp4": {
+      "bytes": 10360037,
+      "sha256": "4fa85adbaf5276c547bd24416d50750fc89d5435b3a2226c7b895458e02d5dcf",
+      "status": 200
+    },
+    "video/clips/yahroma-480.mp4": {
+      "bytes": 11007830,
+      "sha256": "1d4596d11e49fa9a19f764a72bb9c6ad613307bc57162dc892a35100d00a4d28",
+      "status": 200
+    },
+    "video/clips/yahroma.mp4": {
+      "bytes": 20182122,
+      "sha256": "8b63ea8ebf99845bdce2c50181868c2e27b19b1ffe34cd731b27979a799ba99a",
+      "status": 200
+    },
+    "video/descent-540.mp4": {
+      "bytes": 2081850,
+      "sha256": "7e6c0866bbf949c1f0fbf2406adaeb938e7135bebd49876ba778d5769fadc9c5",
+      "status": 200
+    },
+    "video/descent-540.webm": {
+      "bytes": 1545857,
+      "sha256": "740b60b5bc9e96deedc266b294dd598de3294b79f1dc605fe6bc7c2647d5860f",
+      "status": 200
+    },
+    "video/portrait/descent-540.mp4": {
+      "bytes": 2081450,
+      "sha256": "5bec54209645c831209d9a3d9b8575cd82b852593044af5feb55957ac460c189",
+      "status": 200
+    },
+    "video/portrait/descent-540.webm": {
+      "bytes": 1496921,
+      "sha256": "7292df3aa4d9145739639fe9a726e1461eabff8100aa46d4d316546632c2eb33",
+      "status": 200
+    },
+    "fonts/manrope-500-cyrillic-ext.woff2": {
+      "bytes": 1516,
+      "sha256": "6c3655d8e477c0cb2f5f8d78545db0fa78d43ac0bd05acb09a1d8339bcb93e41",
+      "status": 200
+    },
+    "fonts/manrope-500-latin-ext.woff2": {
+      "bytes": 1432,
+      "sha256": "c12779134787746807cab4ec0b3f85cfa0cb380b1382183135afe355ca8ceb65",
+      "status": 200
+    },
+    "fonts/manrope-500-latin.woff2": {
+      "bytes": 10692,
+      "sha256": "bb53fc0f6a6e141f3b3b1bbfe6ea570e772a2f94dbf49cbcc967d8c3fbcba362",
+      "status": 200
+    },
+    "fonts/manrope-700-cyrillic-ext.woff2": {
+      "bytes": 1516,
+      "sha256": "4c08ef4b55380e0c3e32dc492d07a3deb01bc9d9c8d20804687ff089c148396a",
+      "status": 200
+    },
+    "fonts/manrope-700-latin-ext.woff2": {
+      "bytes": 1436,
+      "sha256": "960b74d599e8763b90f483c3ec2c2b0dcbc4a7321a2d1af7e2f4e542b77e5f82",
+      "status": 200
+    },
+    "fonts/manrope-700-latin.woff2": {
+      "bytes": 10744,
+      "sha256": "6490b42cb88548bdd3b40f1a1a11026165c13447faa82f73294e86dd694d42cf",
+      "status": 200
+    },
+    "fonts/manrope-800-cyrillic-ext.woff2": {
+      "bytes": 1516,
+      "sha256": "c734c57cd5d8ca7dfae5cd59915639710a556bfc92ba8ab8df99ca1e9920b309",
+      "status": 200
+    },
+    "fonts/manrope-800-cyrillic.woff2": {
+      "bytes": 7128,
+      "sha256": "65454dd7e5754248eec812704f736a6e3799884f0cd80b10201c2619c2cf321b",
+      "status": 200
+    },
+    "fonts/manrope-800-latin-ext.woff2": {
+      "bytes": 1428,
+      "sha256": "b4c9686f6fb01faf3138a53cfac4044aaa5027c3d170fd16baef5c70d940d28c",
+      "status": 200
+    },
+    "fonts/manrope-800-latin.woff2": {
+      "bytes": 10440,
+      "sha256": "c5801e9fb1c41f7eda1b22864c7982f5fc7ded70008edccaf435704d31a66e03",
+      "status": 200
+    },
+    "fonts/unbounded-700-cyrillic-ext.woff2": {
+      "bytes": 1008,
+      "sha256": "7ff6d0fcf481b604490ee634c3176b8d3bb84b20618f31e9528b5a8a565041e8",
+      "status": 200
+    },
+    "fonts/unbounded-700-cyrillic.woff2": {
+      "bytes": 12304,
+      "sha256": "9ecf4d3bf18351bed0e9aa03d186639d50627292acffd2f919b493e4844029d2",
+      "status": 200
+    },
+    "fonts/unbounded-700-latin-ext.woff2": {
+      "bytes": 1420,
+      "sha256": "97ca051924923b6e94337b366db6fafa7412acbf8e5a7d729a479cb614097b2c",
+      "status": 200
+    },
+    "fonts/unbounded-700-latin.woff2": {
+      "bytes": 13212,
+      "sha256": "b75c2d4a414c189728c880cc55af1a15fec226b73b9f67792ff22a34bcf95ba1",
+      "status": 200
+    },
+    "fonts/unbounded-800-cyrillic-ext.woff2": {
+      "bytes": 984,
+      "sha256": "af9d9438f594158f550f844f3215ae8504ef7a66071a625dc6746ea3d54fa914",
+      "status": 200
+    },
+    "fonts/unbounded-800-latin-ext.woff2": {
+      "bytes": 1396,
+      "sha256": "680487b8114167167910fb1943549984a25464fd7d7f02a42ba1a894b9b72451",
+      "status": 200
+    },
+    "fonts/unbounded-800-latin.woff2": {
+      "bytes": 13664,
+      "sha256": "02319220881fe5812633f5a16a73681e0bd05b676ff022640838931301c62cd2",
+      "status": 200
+    }
+  },
+  "errors": {
+    "img/photos/shop-exterior.jpg": "HTTP 404",
+    "img/photos/shop-exterior.webp": "HTTP 404",
+    "js/ZSKI-kak-doehat-iz-Yahromy.mp4": "HTTP 404",
+    "js/img/logo.png": "HTTP 404",
+    "js/img/photos/route-yakhroma.jpg": "HTTP 404",
+    "js/three.js": "HTTP 404",
+    "js/vendor/Three.js": "HTTP 404",
+    "js/vendor/t.js": "HTTP 404",
+    "js/vendor/three.js": "HTTP 404"
+  },
+  "scope": "Public static files observed on https://zski.ru/ on 2026-12-17; excludes server configuration, mail, the booking site, and non-public data. Errors include missing referenced URLs and path variants from source discovery. This archival branch is not a deployment."
+}

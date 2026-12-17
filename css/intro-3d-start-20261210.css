@@ -1,0 +1,4 @@
+/* An actionable first screen while the optional 3D scene starts. */
+.fade { background: transparent; }
+body:has(.fade:not(.out)) .title { opacity: 1; transform: none; }
+body:has(.fade:not(.out)) .hud-bottom { visibility: hidden; }

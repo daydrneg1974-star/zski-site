@@ -13,22 +13,99 @@
 <meta property="og:url" content="https://zski.ru/prices.html">
 <meta property="og:image" content="https://zski.ru/img/photos/hero-skier.jpg">
 <meta name="theme-color" content="#f3f5f9">
-<link rel="icon" href="img/favicon-64.png?v=202612011608" type="image/png">
-<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=202612011608">
+<link rel="icon" href="img/favicon-64.png?v=202612011957" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png?v=202612011957">
 <link rel="preload" href="fonts/unbounded-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts/fonts.css?v=202612011608">
-<link rel="stylesheet" href="css/style.css?v=202612011608">
-<link rel="stylesheet" href="css/route-video.css?v=202612011608">
+<script id="zski-early-calc">
+/* ZSKI: рассчитываем цены со страницы, не ждём общих скриптов сайта. */
+(() => {
+  const money = new Intl.NumberFormat("ru-RU");
+  const fmt = (n) => money.format(n) + " ₽";
+  const node = (tag, className, text) => {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text !== undefined) el.textContent = text;
+    return el;
+  };
+  const start = () => {
+    const calc = document.querySelector("[data-fast-calc]");
+    if (!calc || !calc.querySelector("[data-lines]")) return false;
+    const list = calc.querySelector(".calc-items");
+    const range = calc.querySelector("#days");
+    const daysText = calc.querySelector("[data-days]");
+    const total = calc.querySelector("[data-total]");
+    const lines = calc.querySelector("[data-lines]");
+    const items = Array.from(document.querySelectorAll("[data-rental-item]"), (row) => {
+      const name = row.querySelector(".name")?.firstChild?.textContent.trim();
+      const value = row.querySelector(".price")?.firstChild?.textContent.trim();
+      const price = value && /^[0-9\s\u00a0\u202f]+₽$/.test(value) ? Number(value.replace(/\D/g, "")) : 0;
+      return { id: row.dataset.rentalItem, name, price };
+    });
+    if (!items.length || items.some(i => !i.name || !i.price) ||
+        new Set(items.map(i => i.id)).size !== items.length || !items.some(i => i.id === "ski-set")) return false;
+    const update = () => {
+      const days = Math.max(1, Math.min(14, Number.parseInt(range.value,10) || 1));
+      daysText.textContent = days + (days === 1 ? " день" : days < 5 ? " дня" : " дней");
+      let sum = 0;
+      const rows = document.createDocumentFragment();
+      for (const i of items) {
+        i.output.textContent = i.qty;
+        if (!i.qty) continue;
+        const cost = i.qty * days * i.price;
+        sum += cost;
+        const row = node("li");
+        row.append(node("span", "", i.name + " × " + i.qty), node("span", "", fmt(cost)));
+        rows.append(row);
+      }
+      if (!rows.childNodes.length) rows.append(node("li", "muted", "Добавьте инвентарь, чтобы увидеть расчёт"));
+      lines.replaceChildren(rows);
+      if (total.textContent !== fmt(sum)) total.textContent = fmt(sum);
+    };
+    for (const i of items) {
+      i.qty = i.id === "ski-set" ? 1 : 0;
+      const row = node("div", "calc-item"), label = node("div"), qty = node("div", "qty");
+      row.dataset.id = i.id;
+      label.append(node("div", "name", i.name), node("div", "note muted", fmt(i.price) + " / день"));
+      i.output = node("output");
+      const button = (delta, text, verb) => {
+        const b = node("button", "", text);
+        b.type = "button"; b.dataset.d = delta;
+        b.setAttribute("aria-label", verb + ": " + i.name);
+        b.addEventListener("click", () => { i.qty = Math.max(0, Math.min(10, i.qty + delta)); update(); });
+        return b;
+      };
+      qty.append(button(-1, "−", "Убрать"), i.output, button(1, "+", "Добавить"));
+      row.append(label, qty);
+      list.append(row);
+    }
+    total.setAttribute("aria-live", "polite");
+    total.setAttribute("aria-atomic", "true");
+    range.addEventListener("input", update);
+    update();
+    calc.hidden = false;
+    return true;
+  };
+  const observer = new MutationObserver(() => { if (start()) observer.disconnect(); });
+  observer.observe(document.documentElement, { childList:true, subtree:true });
+  document.addEventListener("DOMContentLoaded", () => observer.disconnect(), { once:true });
+})();
+</script>
+<link rel="stylesheet" href="fonts/fonts.css?v=202612011957">
+<link rel="stylesheet" href="css/style-zski-20261207.css">
+<link rel="stylesheet" href="css/contrast-20261211.css">
+<link rel="stylesheet" href="css/route-video.css?v=202612011957">
+<link rel="stylesheet" href="css/analytics-20261210-stats2.css">
 
 
+<link rel="stylesheet" href="css/small-screen-20261211.css">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="topbar">
   <div class="wrap">
     <nav class="nav" aria-label="Основное меню">
-      <a class="logo" href="index.html" aria-label="ZSKI — на главную"><img src="img/logo.png?v=202612011608" alt="" width="44" height="44"><span>ZSKI<small>прокат · сервис</small></span></a>
+      <a class="logo" href="index.html" aria-label="ZSKI — на главную"><img src="img/logo.png?v=202612011957" alt="" width="44" height="44"><span>ZSKI<small>прокат · сервис</small></span></a>
       <ul class="menu"><li><a href="index.html">Главная</a></li><li><a href="prices.html">Цены</a></li><li><a href="service.html">SKI-сервис</a></li><li><a href="slopes.html">Склоны рядом</a></li><li><a href="contacts.html">Контакты</a></li></ul>
       <div class="nav-side">
         <span class="status nav-status" data-status="compact" role="status" hidden></span>
@@ -37,6 +114,7 @@
       <button class="burger" aria-label="Открыть меню" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </nav>
     <div class="drawer" id="drawer">
+      <button class="analytics-settings analytics-settings--drawer" type="button" data-analytics-settings aria-haspopup="dialog" aria-controls="analytics-choice" hidden>Настройки статистики</button>
       <a href="index.html">Главная</a><a href="prices.html">Цены</a><a href="service.html">SKI-сервис</a><a href="slopes.html">Склоны рядом</a><a href="contacts.html">Контакты</a>
       <a class="btn btn-primary" data-phone="link" href="tel:+79919377744"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2z"/></svg> Позвонить</a>
     </div>
@@ -56,10 +134,10 @@
 <section class="section" style="padding-top:10px">
   <div class="wrap">
     <div class="grid grid-2">
-      <div><h2 style="font-size:1.3rem">Горные лыжи</h2><ul class="price-list" data-pricelist="ski"><li class="price-row"><div><span class="name">Комплект горных лыж<span class="pill">хит</span></span><span class="note">лыжи + ботинки + палки</span></div><div class="price">2 000 ₽ <small>/ день</small></div></li><li class="price-row"><div><span class="name">Горные лыжи</span><span class="note">отдельно</span></div><div class="price">1 000 ₽ <small>/ день</small></div></li><li class="price-row"><div><span class="name">Горнолыжные ботинки</span><span class="note">отдельно</span></div><div class="price">1 000 ₽ <small>/ день</small></div></li><li class="price-row"><div><span class="name">Горнолыжные палки</span><span class="note">отдельно</span></div><div class="price">500 ₽ <small>/ день</small></div></li></ul></div>
-      <div><h2 style="font-size:1.3rem">Сноуборд</h2><ul class="price-list" data-pricelist="snowboard"><li class="price-row"><div><span class="name">Сноубордический комплект<span class="pill">хит</span></span><span class="note">доска + ботинки</span></div><div class="price">2 000 ₽ <small>/ день</small></div></li><li class="price-row"><div><span class="name">Сноуборд</span><span class="note">отдельно</span></div><div class="price">1 000 ₽ <small>/ день</small></div></li><li class="price-row"><div><span class="name">Сноубордические ботинки</span><span class="note">отдельно</span></div><div class="price">1 000 ₽ <small>/ день</small></div></li></ul></div>
-      <div><h2 style="font-size:1.3rem">Детское оборудование</h2><ul class="price-list" data-pricelist="kids"><li class="price-row"><div><span class="name">Детское оборудование</span></div><div class="price">1 500 ₽ <small>/ день</small></div></li></ul></div>
-      <div><h2 style="font-size:1.3rem">Защита и аксессуары</h2><ul class="price-list" data-pricelist="extras"><li class="price-row"><div><span class="name">Шлем</span><span class="note">взрослые и детские размеры</span></div><div class="price">500 ₽ <small>/ день</small></div></li><li class="price-row"><div><span class="name">Маска</span><span class="note">горнолыжные очки</span></div><div class="price">500 ₽ <small>/ день</small></div></li><li class="price-row"><div><span class="name">Перчатки</span></div><div class="price">500 ₽ <small>/ день</small></div></li></ul></div>
+      <div><h2 style="font-size:1.3rem">Горные лыжи</h2><ul class="price-list" data-pricelist="ski"><li class="price-row" data-rental-item="ski-set"><div><span class="name">Комплект горных лыж<span class="pill">хит</span></span><span class="note">лыжи + ботинки + палки</span></div><div class="price">2 000 ₽ <small>/ день</small></div></li><li class="price-row" data-rental-item="ski"><div><span class="name">Горные лыжи</span><span class="note">отдельно</span></div><div class="price">1 000 ₽ <small>/ день</small></div></li><li class="price-row" data-rental-item="ski-boots"><div><span class="name">Горнолыжные ботинки</span><span class="note">отдельно</span></div><div class="price">1 000 ₽ <small>/ день</small></div></li><li class="price-row" data-rental-item="poles"><div><span class="name">Горнолыжные палки</span><span class="note">отдельно</span></div><div class="price">500 ₽ <small>/ день</small></div></li></ul></div>
+      <div><h2 style="font-size:1.3rem">Сноуборд</h2><ul class="price-list" data-pricelist="snowboard"><li class="price-row" data-rental-item="sb-set"><div><span class="name">Сноубордический комплект<span class="pill">хит</span></span><span class="note">доска + ботинки</span></div><div class="price">2 000 ₽ <small>/ день</small></div></li><li class="price-row" data-rental-item="sb"><div><span class="name">Сноуборд</span><span class="note">отдельно</span></div><div class="price">1 000 ₽ <small>/ день</small></div></li><li class="price-row" data-rental-item="sb-boots"><div><span class="name">Сноубордические ботинки</span><span class="note">отдельно</span></div><div class="price">1 000 ₽ <small>/ день</small></div></li></ul></div>
+      <div><h2 style="font-size:1.3rem">Детское оборудование</h2><ul class="price-list" data-pricelist="kids"><li class="price-row" data-rental-item="kids-equipment"><div><span class="name">Детское оборудование</span></div><div class="price">1 500 ₽ <small>/ день</small></div></li></ul></div>
+      <div><h2 style="font-size:1.3rem">Защита и аксессуары</h2><ul class="price-list" data-pricelist="extras"><li class="price-row" data-rental-item="helmet"><div><span class="name">Шлем</span><span class="note">взрослые и детские размеры</span></div><div class="price">500 ₽ <small>/ день</small></div></li><li class="price-row" data-rental-item="mask"><div><span class="name">Маска</span><span class="note">горнолыжные очки</span></div><div class="price">500 ₽ <small>/ день</small></div></li><li class="price-row" data-rental-item="gloves"><div><span class="name">Перчатки</span></div><div class="price">500 ₽ <small>/ день</small></div></li></ul></div>
     </div>
     <div class="notice" style="margin-top:26px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h0"/></svg><div><strong>Залог — документ, удостоверяющий личность, либо 15 000 ₽ наличными за комплект.</strong><br><span data-price-season></span> Телефон: <a data-phone href="tel:+79919377744">+7 (991) 937-77-44</a>. Для оформления проката понадобится документ, удостоверяющий личность.</div></div>
   </div>
@@ -68,10 +146,10 @@
 <section class="section" style="padding-top:0">
   <div class="wrap">
     <div class="album">
-      <figure data-ph><picture><source srcset="img/photos/skis-salomon.webp?v=202612011608" type="image/webp"><img width="1400" height="933" src="img/photos/skis-salomon.jpg?v=202612011608" alt="Горные лыжи ведущих брендов" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Горные лыжи ведущих брендов</figcaption></figure>
-      <figure data-ph><picture><source srcset="img/photos/snowboard-racks.webp?v=202612011608" type="image/webp"><img width="1400" height="933" src="img/photos/snowboard-racks.jpg?v=202612011608" alt="Сноуборды всех ростовок" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Сноуборды всех ростовок</figcaption></figure>
-      <figure data-ph><picture><source srcset="img/photos/kids-boots.webp?v=202612011608" type="image/webp"><img width="1400" height="933" src="img/photos/kids-boots.jpg?v=202612011608" alt="Детские ботинки от 29-го размера" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Детские ботинки от 29-го размера</figcaption></figure>
-      <figure data-ph><picture><source srcset="img/photos/customers-bench.webp?v=202612011608" type="image/webp"><img width="1400" height="933" src="img/photos/customers-bench.jpg?v=202612011608" alt="Примерка в тёплом зале" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Примерка в тёплом зале</figcaption></figure>
+      <figure data-ph><picture><source srcset="img/photos/rental-skis-20261210.webp" type="image/webp"><img width="1280" height="1139" src="img/photos/rental-skis-20261210.jpg" alt="Стеллажи с горными лыжами" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Стеллажи с горными лыжами</figcaption></figure>
+      <figure data-ph><picture><source srcset="img/photos/rental-boards-20261210.webp" type="image/webp"><img width="1280" height="960" src="img/photos/rental-boards-20261210.jpg" alt="Стеллажи со сноубордами и креплениями" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Стеллажи со сноубордами и креплениями</figcaption></figure>
+      <figure data-ph><picture><source srcset="img/photos/kids-boots.webp?v=202612011957" type="image/webp"><img width="1400" height="933" src="img/photos/kids-boots.jpg?v=202612011957" alt="Детские ботинки от 29-го размера" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Детские ботинки от 29-го размера</figcaption></figure>
+      <figure data-ph><picture><source srcset="img/photos/rental-bench-20261210.webp" type="image/webp"><img width="1280" height="960" src="img/photos/rental-bench-20261210.jpg" alt="Место для примерки рядом со стойкой выдачи" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Место для примерки рядом со стойкой выдачи</figcaption></figure>
     </div>
   </div>
 </section>
@@ -82,7 +160,7 @@
     <h2>Сколько будет стоить ваш комплект</h2>
     <p class="lead">Выберите инвентарь, количество и число дней — калькулятор покажет стоимость проката.</p>
     <noscript><p>Для расчёта включите JavaScript или воспользуйтесь прайсом выше.</p></noscript>
-    <div class="calc" data-calc hidden style="margin-top:26px">
+    <div class="calc" data-fast-calc hidden style="margin-top:26px">
       <div class="calc-items"></div>
       <div class="card calc-summary">
         <div class="muted" style="font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;font-weight:800">Итого</div>
@@ -113,7 +191,7 @@
   <div class="wrap">
     <div class="foot">
       <div>
-        <a class="logo" href="index.html"><img src="img/logo.png?v=202612011608" alt="" width="44" height="44"><span>ZSKI<small>прокат · сервис</small></span></a>
+        <a class="logo" href="index.html"><img src="img/logo.png?v=202612011957" alt="" width="44" height="44"><span>ZSKI<small>прокат · сервис</small></span></a>
         <p style="margin-top:14px">Прокат лыж и сноубордов, SKI-сервис, ремонт, хранение и консервация инвентаря в Яхроме.</p>
         <p data-season></p>
       </div>
@@ -134,19 +212,32 @@
     <p class="owner-foot">ИП Рябинина Наталья Владимировна<br>ИНН 500706205469 · ОГРНИП 326508100681653<br><a href="clients.html#details">Реквизиты владельца проката</a></p>
     <p class="copy">© <span data-year></span> ZSKI. Цены на сайте носят информационный характер и не являются публичной офертой. Фотографии — из фотоальбома ZSKI; пейзажи курортов — Pexels (свободная лицензия).</p>
   </div>
+  <div class="wrap analytics-footer"><button class="analytics-settings analytics-settings--footer" type="button" data-analytics-settings aria-haspopup="dialog" aria-controls="analytics-choice" hidden>Настройки статистики</button></div>
 </footer>
 <div class="actionbar">
   <a class="btn btn-primary" data-phone="link" href="tel:+79919377744"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2z"/></svg> Позвонить</a>
   <a class="btn btn-ghost" href="prices.html#calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M16 14v4M8 18h2M12 18h2"/></svg> Рассчитать</a>
 </div>
-<script src="js/data.js?v=202612011608" defer></script>
-<script src="js/hours.js?v=202612011608" defer></script>
-<script src="js/drive-links.js?v=202612011608" defer></script>
-<script src="js/route-video.js?v=202612011608" defer></script>
-<script src="js/connectivity.js?v=202612011608" defer></script>
-<script src="js/gallery.js?v=202612011608" defer></script>
-<script src="js/weather.js?v=202612011608" defer></script>
-<script src="js/main.js?v=202612011608" defer></script>
+<dialog class="analytics-choice" id="analytics-choice" aria-labelledby="analytics-title" aria-describedby="analytics-description" data-analytics-choice>
+  <h2 id="analytics-title">Статистика сайта</h2>
+  <p id="analytics-description">Разрешить Яндекс.Метрике собирать технические данные о посещении и нажатиях телефона и навигатора? Это помогает улучшать сайт. Без Вебвизора и записи экрана. Отказ не мешает пользоваться сайтом.</p>
+  <p>Выбор сохраняется в этом браузере на 180 дней. Изменить его можно в «Настройках статистики». <a href="clients.html#statistics">Подробнее об обработке данных</a>.</p>
+  <p class="analytics-status" data-analytics-status role="status"></p>
+  <div class="analytics-actions">
+    <button type="button" data-analytics-decline>Отказаться</button>
+    <button type="button" data-analytics-accept>Согласиться</button>
+    <button type="button" data-analytics-close autofocus>Закрыть без изменения</button>
+  </div>
+</dialog>
+<script src="js/analytics-config-20261210-prod.js" defer></script>
+<script src="js/analytics-20261210-stats2.js" defer></script>
+<script src="js/data.js?v=202612011957" defer></script>
+<script src="js/hours-zski-20261207.js" defer></script>
+<script src="js/drive-links.js?v=202612011957" defer></script>
+<script src="js/route-video.js?v=202612011957" defer></script>
+<script src="js/connectivity.js?v=202612011957" defer></script>
+<script src="js/gallery.js?v=202612011957" defer></script>
+<script src="js/main.js?v=202612011957" defer></script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then((r)=>r.update()).catch(()=>{});});</script>
 </body>
 </html>
