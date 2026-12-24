@@ -12,12 +12,23 @@
     '<button class="next" type="button" aria-label="Следующее фото">›</button><p class="cap" aria-live="polite"></p>';
   document.body.appendChild(dialog);
   const image = dialog.querySelector("img"), caption = dialog.querySelector(".cap");
-  let index = 0, opener = null, overflow = "";
+  let index = 0, opener = null, overflow = "", loadGeneration = 0;
   function show(next) {
     index = (next + figures.length) % figures.length;
     const figure = figures[index], source = figure.querySelector("img");
-    image.src = source.currentSrc || source.src;
+    const generation = ++loadGeneration;
+    const preview = source.currentSrc || source.src;
+    image.src = preview; // Сразу используем уже загруженную карточку.
     image.alt = source.alt;
+    const full = source.dataset.fullWebp;
+    if (full && preview.includes("/card-20261224/")) {
+      const fullImage = new Image();
+      fullImage.onload = () => {
+        if (dialog.open && generation === loadGeneration) image.src = fullImage.src;
+      };
+      // Полноразмерный файл загружается только при открытии фото.
+      fullImage.src = full;
+    }
     caption.textContent = (figure.querySelector("figcaption")?.textContent || source.alt) +
       " · " + (index + 1) + " из " + figures.length;
   }
