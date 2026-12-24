@@ -20,15 +20,11 @@ html,body{margin:0;height:100%;background:#1a2230;color:#fff;font-family:var(--f
 .stage.arrival-on .arrival{opacity:1}
 .arrival-scene{position:absolute;top:50%;left:50%;width:max(100vw,150.1vh);aspect-ratio:1400/933;transform:translate(-50%,-50%) scale(1.06);transition:transform 2.4s ease-out}
 .stage.arrival-on .arrival-scene{transform:translate(-50%,-50%) scale(1.13)}
-.arrival-scene img{display:block;width:100%;height:100%}
-.arrival-sign{position:absolute;z-index:2;bottom:65.5%;left:54.5%;transform:translateX(-50%) rotate(1deg);padding:.18em .48em;border:1px solid rgba(255,255,255,.5);border-radius:.15em;background:#cf211b;color:#fff;font-family:var(--display);font-size:clamp(1.55rem,min(5vw,8.2vh),3.5rem);font-weight:800;letter-spacing:.05em;white-space:nowrap;box-shadow:0 8px 24px rgba(27,11,16,.32)}
-.arrival-sign::before,.arrival-sign::after{content:"";position:absolute;top:100%;width:.085em;height:.36em;background:#3e3e44}
-.arrival-sign::before{left:11%}.arrival-sign::after{right:11%}
+.arrival-scene img{display:block;width:100%;height:100%;object-fit:cover}
 @media(orientation:portrait){
   .stage.arrival-on video,.stage.arrival-on .poster{opacity:0}
   .arrival-scene{top:56px;left:50%;width:100%;transform:translateX(-50%)}
   .stage.arrival-on .arrival-scene{transform:translateX(-50%)}
-  .arrival-sign{font-size:clamp(.7rem,4.2vw,1.6rem)}
 }
 .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,14,22,.35),rgba(10,14,22,0) 35%,rgba(10,14,22,0) 60%,rgba(10,14,22,.65));pointer-events:none}
 /* Маска-очки: включается классом body.pov */
