@@ -406,3 +406,12 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ice);outline-offset
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 
 @media(max-width:959px){.actionbar .btn{padding-inline:8px}}
+
+/* Current owner photographs: preserve layout and subject in the service preview. */
+#ski-service-preview .banner img[src*="current-20261227"]{aspect-ratio:3/2;object-fit:cover;object-position:54% 61%}
+.price-photo-album{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(min-width:1000px){.price-photo-album{grid-template-columns:repeat(4,minmax(0,1fr))}.price-photo-album figure:nth-child(1){grid-column:auto;grid-row:auto}}
+.service-photo-gallery figure{aspect-ratio:4/5}
+
+/* Stable, high-contrast captions on all input devices. */
+.gallery figcaption,.album figcaption{background:rgba(15,27,45,.92);opacity:1;transform:none}

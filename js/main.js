@@ -16,8 +16,7 @@
   });
   $$("[data-address]").forEach((el) => { el.textContent = D.address[el.dataset.address || "short"]; });
   $$("[data-season]").forEach((el) => { el.textContent = D.season; });
-  $$("[data-rating]").forEach((el) => { el.textContent = D.rating.value; });
-  $$("[data-rating-count]").forEach((el) => { el.textContent = new Intl.NumberFormat("ru-RU").format(D.rating.count); });
+
   $$("[data-href=yandex]").forEach((a) => (a.href = D.address.yandexMaps));
   $$("[data-price-season]").forEach((el) => (el.textContent = D.priceSeason));
   });
@@ -43,6 +42,12 @@ const burger = $(".burger"), drawer = $(".drawer");
     });
   }
   const actionbar = $(".actionbar");
+  const primary = $(".hero-actions");
+  if (actionbar && primary && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      actionbar.classList.toggle("under-hero",entry.isIntersecting);
+    },{rootMargin:"-78px 0px 0px 0px"}).observe(primary);
+  }
   if (actionbar && "ResizeObserver" in window) {
     new ResizeObserver(() => document.documentElement.style.setProperty("--actionbar-height", actionbar.getBoundingClientRect().height + "px")).observe(actionbar);
   }
@@ -71,10 +76,27 @@ const burger = $(".burger"), drawer = $(".drawer");
   /* ---------- Запасной фон для фото ---------- */
   init("Запасной фон для фото", () => {
   $$("img[data-fallback]").forEach((img) => {
-    const fail = () => { img.classList.add("failed"); (img.closest("[data-ph]") || img.closest("figure") || img.parentElement).classList.add("ph"); };
-    const ok = () => img.classList.add("ok");
-    if (img.complete) { if (img.naturalWidth === 0) fail(); else ok(); }
-    img.addEventListener("error", fail); img.addEventListener("load", ok);
+    const frame = img.closest("[data-ph]") || img.closest("figure") || img.parentElement;
+    const ok = () => {
+      img.classList.remove("failed");
+      img.classList.add("ok");
+      frame.classList.remove("ph");
+    };
+    let retried = false;
+    const fail = () => {
+      const sources = img.closest("picture")?.querySelectorAll("source");
+      if (!retried && sources?.length) {
+        retried = true;
+        sources.forEach(source => source.remove());
+        return;
+      }
+      img.classList.add("failed");
+      frame.classList.add("ph");
+    };
+    // A responsive image may finish decoding before layout gives it a width.
+    img.addEventListener("error", fail);
+    img.addEventListener("load", ok);
+    if (img.complete) img.decode().then(ok, () => { if (img.complete && !img.naturalWidth) fail(); });
   });
   });
 
@@ -90,6 +112,7 @@ const burger = $(".burger"), drawer = $(".drawer");
       </li>`).join("");
   }
   $$("[data-pricelist]").forEach((ul) => {
+    if (ul.querySelector("[data-rental-item]")) return;
     const key = ul.dataset.pricelist;
     if (key === "all") {
       ul.innerHTML = "";
@@ -135,48 +158,6 @@ const burger = $(".burger"), drawer = $(".drawer");
         <tbody>${g.rows.map((r) => `<tr><td>${r.name}</td><td>${r.ski}</td><td>${r.sb}</td></tr>`).join("")}</tbody></table>
       </div>`).join("");
   });
-  });
-
-  /* ---------- Калькулятор ---------- */
-  init("Калькулятор", () => {
-    if (!D) return;
-  const calc = $("[data-calc]");
-  if (calc) {
-    const items = Object.values(D.rental).flatMap((g) => g.items);
-    const list = $(".calc-items", calc), total = $("[data-total]", calc), lines = $("[data-lines]", calc);
-    const range = $("input[type=range]", calc), daysOut = $("[data-days]", calc);
-    total.setAttribute("aria-live", "polite");
-    total.setAttribute("aria-atomic", "true");
-    const qty = Object.fromEntries(items.map((i) => [i.id, 0]));
-    qty["ski-set"] = 1;
-    list.innerHTML = items.map((i) => `
-      <div class="calc-item" data-id="${i.id}">
-        <div><div class="name">${i.name}</div><div class="note muted">${fmt(i.price)} / день</div></div>
-        <div class="qty"><button type="button" aria-label="Убрать: ${i.name}" data-d="-1">−</button><output>0</output><button type="button" aria-label="Добавить: ${i.name}" data-d="1">+</button></div>
-      </div>`).join("");
-    const plural = (n, a, b, c) => { const m = n % 100, l = n % 10; return n + " " + (m > 10 && m < 20 ? c : l === 1 ? a : l > 1 && l < 5 ? b : c); };
-    function update() {
-      const days = Math.min(+range.max, Math.max(+range.min, Math.trunc(+range.value) || 1));
-      daysOut.textContent = plural(days, "день", "дня", "дней");
-      let sum = 0; const rows = [];
-      items.forEach((i) => {
-        const q = qty[i.id];
-        $(`[data-id="${i.id}"] output`, calc).textContent = q;
-        if (q) { const s = i.price * q * days; sum += s; rows.push(`<li><span>${i.name} × ${q}</span><span>${fmt(s)}</span></li>`); }
-      });
-      lines.innerHTML = rows.join("") || `<li class="muted">Добавьте инвентарь, чтобы увидеть расчёт</li>`;
-      total.textContent = fmt(sum);
-    }
-    list.addEventListener("click", (e) => {
-      const b = e.target.closest("button[data-d]"); if (!b) return;
-      const id = b.closest(".calc-item").dataset.id;
-      if (!(id in qty)) return;
-      qty[id] = Math.max(0, Math.min(10, qty[id] + +b.dataset.d)); update();
-    });
-    range.addEventListener("input", update);
-    update();
-    calc.hidden = false;
-  }
   });
 
   /* ---------- Видео: свои MP4, без внешнего плеера ---------- */
@@ -288,41 +269,6 @@ const burger = $(".burger"), drawer = $(".drawer");
   });
   });
 
-  /* ---------- Квиз «Какой комплект вам нужен» ---------- */
-  init("Квиз «Какой комплект вам нужен»", () => {
-    if (!D) return;
-  $$("[data-quiz]").forEach((q) => {
-    const ans = {}, steps = $$(".quiz-step", q), res = $(".quiz-result", q), bar = $(".quiz-progress i", q);
-    const show = (n, moveFocus = false) => {
-      steps.forEach((s) => (s.hidden = +s.dataset.step !== n));
-      res.hidden = n !== 4;
-      bar.style.width = Math.min(100, (n - 1) / 3 * 100) + "%";
-      if (moveFocus) {
-        const target = n === 4 ? $(".res-title", res) : steps.find((s) => +s.dataset.step === n).querySelector("button");
-        if (n === 4) target.setAttribute("tabindex", "-1");
-        else target.removeAttribute("tabindex");
-        target.focus({ preventScroll: true });
-      }
-    };
-    const build = () => {
-      const g = ans.type === "snowboard" ? D.rental.snowboard : D.rental.ski;
-      const set = g.items.find((i) => i.popular) || g.items[0];
-      const items = [set, D.rental.extras.items[0]]; if (ans.level === "new") items.push(D.rental.extras.items[1]); if (ans.level !== "pro") items.push(D.rental.extras.items[2]);
-      const days = +ans.days, perDay = items.reduce((a, i) => a + i.price, 0);
-      const tips = { new: "Для первого раза берите шлем и маску: падать будет мягче, а солнце не помешает. Попросите мастера выставить мягкие настройки креплений.", mid: "Подберём ростовку под уверенное катание и настроим крепления под ваш вес.", pro: "Есть модели для жёстких трасс и свежего снега — скажите, где катаетесь, подберём под склон." };
-      $(".res-title", q).textContent = `${set.name} + защита · ${ans.level === "new" ? "новичок" : ans.level === "mid" ? "уверенный" : "опытный"}`;
-      $(".res-list", q).innerHTML = items.map((i) => `<li><span>${i.name}</span><b>${new Intl.NumberFormat("ru-RU").format(i.price)} ₽</b></li>`).join("") + `<li class="tip">${tips[ans.level]}</li>`;
-      $(".res-total", q).innerHTML = `<small>${plural(days, "день", "дня", "дней")}${days >= 3 ? " и больше" : ""}</small> ${new Intl.NumberFormat("ru-RU").format(perDay * days)}&nbsp;₽${days >= 3 ? " <small>от</small>" : ""}`;
-    };
-    const plural = (n, a, b, c) => { const m = n % 100, l = n % 10; return n + " " + (m > 10 && m < 20 ? c : l === 1 ? a : l > 1 && l < 5 ? b : c); };
-    q.addEventListener("click", (e) => {
-      const b = e.target.closest("button[data-k]"); if (b && !b.closest(".quiz-step").hidden) { ans[b.dataset.k] = b.dataset.v; const n = +b.closest(".quiz-step").dataset.step + 1; if (n === 4) build(); show(n, true); return; }
-      if (e.target.closest(".quiz-again")) { Object.keys(ans).forEach((k) => delete ans[k]); show(1, true); }
-    });
-    show(1);
-  });
-  });
-
   /* ---------- Магнитные кнопки и блик (только с мышью) ---------- */
   init("Магнитные кнопки и блик (только с мышью)", () => {
   if (matchMedia("(hover:hover) and (pointer:fine)").matches && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -339,27 +285,20 @@ const burger = $(".burger"), drawer = $(".drawer");
   });
 
   init("Предзагрузка ссылок меню", () => {
-  const prefetchMenu = () => {
-    const connection = navigator.connection;
-    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType || "")) return;
-    // Не полагаемся на relList.supports: неподдерживаемую подсказку браузер просто игнорирует.
-    const currentPage = new URL(location.href);
-    currentPage.hash = "";
-    if (currentPage.pathname.endsWith("/")) currentPage.pathname += "index.html";
-    const seen = new Set([currentPage.href]);
-    $$(".menu a[href]").forEach((a) => {
+    if (!matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+    const seen = new Set();
+    const prefetch = (event) => {
+      const a = event.currentTarget, connection = navigator.connection;
+      if (document.readyState !== "complete" || connection?.saveData ||
+          /(^|-)(2g|3g)$/.test(connection?.effectiveType || "")) return;
       const url = new URL(a.href);
-      url.hash = "";
-      if (url.origin !== location.origin || !url.pathname.endsWith(".html") || seen.has(url.href)) return;
+      if (url.origin !== location.origin || !url.pathname.endsWith(".html") ||
+          url.pathname === location.pathname || seen.has(url.href)) return;
       seen.add(url.href);
       const link = document.createElement("link");
-      link.rel = "prefetch";
-      link.as = "document";
-      link.href = url.href;
+      link.rel = "prefetch"; link.as = "document"; link.href = url.href;
       document.head.appendChild(link);
-    });
-  };
-  if (document.readyState === "complete") prefetchMenu();
-  else addEventListener("load", prefetchMenu, { once: true });
+    };
+    $$(".menu a[href]").forEach(a => a.addEventListener("pointerenter", prefetch, {once:true}));
   });
 })();

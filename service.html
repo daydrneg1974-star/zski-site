@@ -18,7 +18,7 @@
 <link rel="preload" href="fonts/unbounded-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=202612011957">
-<link rel="stylesheet" href="css/style-zski-20261207.css">
+<link rel="stylesheet" href="css/style-zski-20261207.css?v=20261227-r4">
 <link rel="stylesheet" href="css/contrast-20261211.css">
 <link rel="stylesheet" href="css/route-video.css?v=202612011957">
 <link rel="stylesheet" href="css/analytics-20261210-stats2.css">
@@ -27,6 +27,7 @@
 
 <link rel="stylesheet" href="css/video-exit-20261210.css">
 <link rel="stylesheet" href="css/small-screen-20261211.css">
+<link rel="stylesheet" href="css/rental-r5.css?v=5d1">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -52,6 +53,7 @@
   </nav>
 </header>
 <main id="main">
+<p class="schedule-alert" data-exception role="status" hidden></p>
 
 <section class="page-head"><div class="wrap">
   <span class="eyebrow">SKI-сервис</span>
@@ -82,11 +84,9 @@
 <section class="section band-navy">
   <div class="wrap">
     <div class="grid grid-2" style="align-items:center">
-      <div class="gallery even" style="grid-template-columns:1fr 1fr">
-        <figure data-ph><picture><source srcset="img/photos/card-20261224/technician-2.webp 640w, img/photos/technician-2.webp?v=202612011957 1200w" sizes="(max-width: 639px) calc((100vw - 48px) / 2), (max-width: 1199px) calc((100vw - 78px) / 4), 281px" type="image/webp"><img width="1400" height="933" src="img/photos/technician-2.jpg?v=202612011957" alt="Ручная подготовка лыж" loading="eager" fetchpriority="auto" data-full-webp="img/photos/technician-2.webp?v=202612011957" decoding="async" data-fallback ></picture><figcaption>Ручная подготовка лыж</figcaption></figure>
-        <figure data-ph><picture><source srcset="img/photos/card-20261224/service-machine.webp 640w, img/photos/service-machine.webp?v=202612011957 1200w" sizes="(max-width: 639px) calc((100vw - 48px) / 2), (max-width: 1199px) calc((100vw - 78px) / 4), 281px" type="image/webp"><img width="1400" height="933" src="img/photos/service-machine.jpg?v=202612011957" alt="Станок для шлифовки и заточки" loading="eager" fetchpriority="auto" data-full-webp="img/photos/service-machine.webp?v=202612011957" decoding="async" data-fallback ></picture><figcaption>Станок для шлифовки и заточки</figcaption></figure>
-        <figure data-ph><picture><source srcset="img/photos/card-20261224/service-room.webp 640w, img/photos/service-room.webp?v=202612011957 1200w" sizes="(max-width: 639px) calc((100vw - 48px) / 2), (max-width: 1199px) calc((100vw - 78px) / 4), 281px" type="image/webp"><img width="1400" height="933" src="img/photos/service-room.jpg?v=202612011957" alt="Мастерская ZSKI" loading="eager" fetchpriority="auto" data-full-webp="img/photos/service-room.webp?v=202612011957" decoding="async" data-fallback ></picture><figcaption>Мастерская ZSKI</figcaption></figure>
-        <figure data-ph><picture><source srcset="img/photos/card-20261224/bindings.webp 640w, img/photos/bindings.webp?v=202612011957 1200w" sizes="(max-width: 639px) calc((100vw - 48px) / 2), (max-width: 1199px) calc((100vw - 78px) / 4), 281px" type="image/webp"><img width="1400" height="933" src="img/photos/bindings.jpg?v=202612011957" alt="Установка и регулировка креплений" loading="eager" fetchpriority="auto" data-full-webp="img/photos/bindings.webp?v=202612011957" decoding="async" data-fallback ></picture><figcaption>Установка и регулировка креплений</figcaption></figure>
+      <div class="gallery even service-photo-gallery" style="grid-template-columns:1fr 1fr">
+        <figure data-ph><picture><source srcset="img/photos/speed-20261227/service-board-360.webp 360w, img/photos/speed-20261227/service-board-480.webp 480w, img/photos/speed-20261227/service-board-640.webp 640w, img/photos/speed-20261227/service-board-800.webp 800w, img/photos/current-20261227/service-board-960.webp 960w" sizes="(max-width: 1199px) max(128px, calc((100vw - 48px) / 2)), 576px" type="image/webp"><img loading="eager" fetchpriority="low" src="img/photos/current-20261227/service-board-960.jpg" width="960" height="1280" alt="Обслуживание сноуборда в мастерской ZSKI" decoding="async" data-fallback data-full-webp="img/photos/current-20261227/service-board-960.webp" style="object-position:50% 57%"></picture><figcaption>Обслуживание сноуборда в мастерской ZSKI</figcaption></figure>
+        <figure data-ph><picture><source srcset="img/photos/speed-20261227/binding-adjustment-360.webp 360w, img/photos/speed-20261227/binding-adjustment-480.webp 480w, img/photos/speed-20261227/binding-adjustment-640.webp 640w, img/photos/speed-20261227/binding-adjustment-800.webp 800w, img/photos/current-20261227/binding-adjustment-960.webp 960w" sizes="(max-width: 1199px) max(128px, calc((100vw - 48px) / 2)), 576px" type="image/webp"><img loading="eager" fetchpriority="low" src="img/photos/current-20261227/binding-adjustment-960.jpg" width="960" height="1280" alt="Регулировка креплений на лыжах" decoding="async" data-fallback data-full-webp="img/photos/current-20261227/binding-adjustment-960.webp" style="object-position:64% 48%"></picture><figcaption>Регулировка креплений на лыжах</figcaption></figure>
       </div>
       <div>
         <span class="eyebrow">Когда пора в сервис</span>
@@ -172,13 +172,13 @@
 </dialog>
 <script src="js/analytics-config-20261210-prod.js" defer></script>
 <script src="js/analytics-20261210-stats2.js" defer></script>
-<script src="js/data.js?v=202612011957" defer></script>
-<script src="js/hours-zski-20261207.js" defer></script>
+<script src="js/data.js?v=20261227-r5b" defer></script>
+<script src="js/hours-zski-20261207.js?v=20261227-r5" defer></script>
 <script src="js/drive-links.js?v=202612011957" defer></script>
 <script src="js/route-video.js?v=202612011957" defer></script>
 <script src="js/connectivity.js?v=202612011957" defer></script>
-<script src="js/gallery.js?v=20261224-photo2" defer></script>
-<script src="js/main.js?v=202612011957" defer></script>
+<script src="js/gallery.js?v=20261227-r4" defer></script>
+<script src="js/main.js?v=20261227-r5" defer></script>
 <script src="js/service-prices-20261213.js" defer></script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then((r)=>r.update()).catch(()=>{});});</script>
 <script src="js/video-exit-20261210.js" defer></script>

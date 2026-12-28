@@ -21,7 +21,7 @@
     image.src = preview; // Сразу используем уже загруженную карточку.
     image.alt = source.alt;
     const full = source.dataset.fullWebp;
-    if (full && preview.includes("/card-20261224/")) {
+    if (full && new URL(full, document.baseURI).href !== preview) {
       const fullImage = new Image();
       fullImage.onload = () => {
         if (dialog.open && generation === loadGeneration) image.src = fullImage.src;

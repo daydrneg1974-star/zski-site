@@ -18,7 +18,7 @@
 <link rel="preload" href="fonts/unbounded-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=202612011957">
-<link rel="stylesheet" href="css/style-zski-20261207.css">
+<link rel="stylesheet" href="css/style-zski-20261207.css?v=20261227-r4">
 <link rel="stylesheet" href="css/contrast-20261211.css">
 <link rel="stylesheet" href="css/route-video.css?v=202612011957">
 <link rel="stylesheet" href="css/analytics-20261210-stats2.css">
@@ -48,6 +48,7 @@
 
 <link rel="stylesheet" href="css/video-exit-20261210.css">
 <link rel="stylesheet" href="css/small-screen-20261211.css">
+<link rel="stylesheet" href="css/rental-r5.css?v=5d1">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -73,6 +74,7 @@
   </nav>
 </header>
 <main id="main">
+<p class="schedule-alert" data-exception role="status" hidden></p>
 
 <section class="page-head"><div class="wrap">
   <span class="eyebrow">Контакты</span>
@@ -110,6 +112,7 @@
         </div>
 
         <h2 id="hours" style="font-size:1.3rem;margin-top:34px">График работы</h2>
+        <p class="muted">Перед поздней поездкой или в праздники позвоните в прокат. Часы работы могут меняться.</p>
         <ul class="hours" data-hours>
           <li><span class="d">Понедельник</span><strong>10:00 – 22:00</strong></li>
           <li><span class="d">Вторник</span><strong>10:00 – 22:00</strong></li>
@@ -131,8 +134,8 @@
         <div class="map" data-map><a class="map-ph" href="https://yandex.ru/maps/?ll=37.490032,56.269875&amp;z=18&amp;pt=37.490032,56.269875,pm2rdm" target="_blank" rel="noopener">Точка проката <span>Открыть в Яндекс Картах</span></a></div>
         <figure class="card" style="margin:18px 0 0">
           <picture>
-            <source srcset="img/photos/rental-facade-welcome-20261210.webp" type="image/webp">
-            <img src="img/photos/rental-facade-welcome-20261210.jpg" width="1400" height="952" alt="Фасад проката ZSKI в Яхроме, СНТ Каменка 2" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px">
+            <source srcset="img/photos/speed-20261227/rental-facade-welcome-20261210-480.webp 480w, img/photos/speed-20261227/rental-facade-welcome-20261210-720.webp 720w, img/photos/speed-20261227/rental-facade-welcome-20261210-960.webp 960w, img/photos/rental-facade-welcome-20261210.webp 1400w" sizes="(max-width: 899px) max(128px, calc(100vw - 36px)), 560px" type="image/webp">
+            <img loading="eager" fetchpriority="low" src="img/photos/rental-facade-welcome-20261210.jpg" width="1400" height="952" alt="Фасад проката ZSKI в Яхроме, СНТ Каменка 2" decoding="async" style="display:block;width:100%;height:auto;border-radius:8px">
           </picture>
           <figcaption class="fineprint">Фасад проката · изображение обработано</figcaption>
         </figure>
@@ -152,7 +155,7 @@
           <p class="fineprint approach-caption">43 с · Для подробного просмотра разверните видео на весь экран.</p>
           <div class="route-save">
             <a class="route-download" href="video/clips/route-yakhroma-480.mp4?v=202612011957" download="ZSKI-kak-doehat-iz-Yahromy.mp4"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Скачать ролик · 5,0 МБ</a>
-            <p class="route-save-note">Сохрани заранее и смотри без интернета. MP4 · 0:43.</p>
+            <p class="route-save-note">Сохраните заранее и смотрите без интернета. MP4 · 0:43.</p>
           </div>
           <div class="approach-links">
             <a class="drive-landmark" href="https://yandex.com/maps/?l=pht&amp;ll=37.489554%2C56.270594&amp;photos%5Bid%5D=n432ipHMT6ny2vnRhTP4dw&amp;photos%5Boid%5D=img_47616497%3A6999&amp;photos%5Bpoint%5D=37.489265%2C56.270986&amp;z=19" target="_blank" rel="noopener">Зимнее фото развилки на Животино</a>
@@ -223,13 +226,13 @@
 </dialog>
 <script src="js/analytics-config-20261210-prod.js" defer></script>
 <script src="js/analytics-20261210-stats2.js" defer></script>
-<script src="js/data.js?v=202612011957" defer></script>
-<script src="js/hours-zski-20261207.js" defer></script>
+<script src="js/data.js?v=20261227-r5b" defer></script>
+<script src="js/hours-zski-20261207.js?v=20261227-r5" defer></script>
 <script src="js/drive-links.js?v=202612011957" defer></script>
 <script src="js/route-video.js?v=20261224-photo1" defer></script>
 <script src="js/connectivity.js?v=202612011957" defer></script>
-<script src="js/gallery.js?v=202612011957" defer></script>
-<script src="js/main.js?v=202612011957" defer></script>
+<script src="js/gallery.js?v=20261227-r4" defer></script>
+<script src="js/main.js?v=20261227-r5" defer></script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then((r)=>r.update()).catch(()=>{});});</script>
 <script src="js/video-exit-20261210.js" defer></script>
 </body>

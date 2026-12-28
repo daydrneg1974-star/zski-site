@@ -18,7 +18,7 @@
 <link rel="preload" href="fonts/unbounded-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=202612011957">
-<link rel="stylesheet" href="css/style-zski-20261207.css">
+<link rel="stylesheet" href="css/style-zski-20261207.css?v=20261227-r4">
 <link rel="stylesheet" href="css/contrast-20261211.css">
 <link rel="stylesheet" href="css/route-video.css?v=202612011957">
 <link rel="stylesheet" href="css/analytics-20261210-stats2.css">
@@ -48,6 +48,7 @@
 <link rel="preload" as="image" href="img/photos/hero-freeride.webp?v=202612011957" type="image/webp">
 <link rel="stylesheet" href="css/video-exit-20261210.css">
 <link rel="stylesheet" href="css/small-screen-20261211.css">
+<link rel="stylesheet" href="css/rental-r5.css?v=5d1">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -68,11 +69,10 @@
       <a class="btn btn-primary" data-phone="link" href="tel:+79919377744"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2z"/></svg> Позвонить</a>
     </div>
   </div>
-  <nav class="page-controls wrap" aria-label="Возврат по сайту">
-    <a class="page-back" href="index.html#main" data-back><span aria-hidden="true">←</span> Назад</a>
-  </nav>
+  
 </header>
 <main id="main">
+<p class="schedule-alert" data-exception role="status" hidden></p>
 
 <section class="hero" id="drive">
   <div class="hero-media" data-ph><picture><source srcset="img/photos/hero-freeride.webp?v=202612011957" type="image/webp"><img width="1920" height="1080" src="img/photos/hero-freeride.jpg?v=202612011957" alt="Фрирайд: лыжник в прыжке над заснеженным склоном" fetchpriority="high" loading="eager" decoding="async" data-fallback></picture></div>
@@ -82,18 +82,11 @@
     <p class="lead">Комплекты от 2 000 ₽ в день. Подберём лыжи или сноуборд по размеру и уровню катания. Здесь же можно заточить канты, отремонтировать и оставить снаряжение на хранение.</p>
     <div class="hero-actions">
       <a class="btn btn-primary" data-phone="link" href="tel:+79919377744"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2z"/></svg> Позвонить</a>
-      <a class="btn btn-ghost" href="intro.html" aria-label="Посмотреть видео-спуск к прокату">▶ Спуск к прокату</a>
+      
       <a class="btn btn-ghost" href="prices.html#calc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 10h2M12 10h2M16 10h0M8 14h2M12 14h2M16 14v4M8 18h2M12 18h2"/></svg> Рассчитать стоимость</a>
+      <a class="btn btn-ghost" href="contacts.html#drive">Как доехать</a>
     </div>
-    <nav class="drive-links" aria-label="Маршрут и погода">
-  <a class="btn btn-ghost btn-sm" href="https://yandex.ru/maps/?rtext=~56.270071,37.48997&amp;rtt=auto" data-route-app="yandexnavi://build_route_on_map?lat_to=56.270071&amp;lon_to=37.48997" data-route-package="ru.yandex.yandexnavi" target="_blank" rel="noopener">Открыть в Яндекс Навигаторе</a>
-  <a class="btn btn-ghost btn-sm" href="contacts.html#drive-2gis" data-route-app="dgis://2gis.ru/routeSearch/rsType/car/to/37.48997,56.270071" data-route-package="ru.dublgis.dgismobile">Открыть в 2ГИС</a>
-  <a class="btn btn-ghost btn-sm" href="https://yandex.ru/pogoda/ru/yahroma" target="_blank" rel="noopener noreferrer">Погода в Яхроме</a>
-</nav>
-<a class="route-card" href="contacts.html#approach" data-route-video data-route-src="video/clips/route-yakhroma.mp4?v=202612011957" data-route-lite="video/clips/route-yakhroma-480.mp4?v=202612011957">
-  <span class="route-card-image"><img src="img/photos/route-yakhroma.jpg?v=202612011957" alt="" width="848" height="464" decoding="async"><span class="route-card-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 5 11 7-11 7z"/></svg></span></span>
-  <span class="route-card-copy"><strong>Как доехать из Яхромы</strong><span>Смотреть видео · 0:43</span><small>Можно скачать в дорогу</small></span>
-</a>
+    
     <div class="hero-badges">
       <span class="badge status" data-status></span>
       <span class="badge">Оплата картой</span>
@@ -112,23 +105,13 @@
       <div class="card flat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 17l14-14 4 4L7 21H3z"/><path d="M14 6l1 1M11 9l1 1M8 12l1 1"/></svg></div><h3>Подбор по размеру и уровню</h3><p class="muted" style="margin:0">Мастера подберут ростовку, жёсткость ботинка и настроят крепления под ваш вес и стиль катания.</p></div>
       <div class="card flat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></svg></div><h3>Защита в наличии</h3><p class="muted" style="margin:0">Шлемы, маски и перчатки для взрослых и детей.</p></div>
       <div class="card flat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 9l-3 3-3-3 3-3-1.3-1.3zM3 21l9-9"/></svg></div><h3>SKI-сервис на месте</h3><p class="muted" style="margin:0">Заточка кантов, парафин, установка креплений, ремонт сколов и расслоений, летняя консервация.</p></div>
-      <div class="card flat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Удобный график</h3><p class="muted" style="margin:0">В пятницу и субботу работаем до 02:00 следующего дня. <a href="contacts.html#hours">График на всю неделю</a>.</p></div>
+      <div class="card flat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3>Удобный график</h3><p class="muted" style="margin:0">По графику в пятницу и субботу прокат открыт до 02:00 следующего дня. <a href="contacts.html#hours">График на всю неделю</a>.</p></div>
       <div class="card flat"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg></div><h3>Оплата картой</h3><p class="muted" style="margin:0">Принимаем наличные и банковские карты. Цена за день — без скрытых доплат.</p></div>
     </div>
   </div>
 </section>
 
-<section class="section" id="sale" aria-labelledby="sale-title" style="padding-top:0;scroll-margin-top:88px">
-  <div class="wrap">
-    <div class="cta-band">
-      <div>
-        <h2 id="sale-title">Распродажа лыж и сноубордов</h2>
-        <p>На постоянной основе продаём б/у снаряжение из проката. Позвоните, чтобы узнать цены и наличие.</p>
-      </div>
-      <a class="btn btn-primary" data-phone="link" href="tel:+79919377744" aria-label="Позвонить и узнать о распродаже">Позвонить</a>
-    </div>
-  </div>
-</section>
+
 
 <section class="section band-navy" id="quiz">
   <div class="wrap">
@@ -136,7 +119,7 @@
       <div>
         <span class="eyebrow">Подбор за 30 секунд</span>
         <h2>Какой комплект вам нужен?</h2>
-        <p class="lead">Три вопроса — и мы покажем комплект, цену за день и что взять с собой. Позвоните, чтобы уточнить наличие.</p>
+        <p class="lead">Выберите снаряжение и срок. Защиту можно добавить или убрать в калькуляторе.</p>
       </div>
       <div class="card quiz" data-quiz>
         <div class="quiz-step" data-step="1">
@@ -149,7 +132,8 @@
         </div>
         <div class="quiz-step" data-step="3" hidden>
           <div class="q">На сколько дней?</div>
-          <div class="opts"><button type="button" data-k="days" data-v="1">1 день</button><button type="button" data-k="days" data-v="2">2 дня</button><button type="button" data-k="days" data-v="3">3 дня и больше</button></div>
+          <div class="opts"><button type="button" data-k="days" data-v="1">1 день</button><button type="button" data-k="days" data-v="2">2 дня</button></div>
+          <div class="duration"><label for="long-stay">Больше двух дней</label><select id="long-stay"><option value="3">3 дня</option><option value="4">4 дня</option><option value="5">5 дней</option><option value="6">6 дней</option><option value="7">7 дней</option><option value="8">8 дней</option><option value="9">9 дней</option><option value="10">10 дней</option><option value="11">11 дней</option><option value="12">12 дней</option><option value="13">13 дней</option><option value="14">14 дней</option></select><button type="button" class="btn btn-ghost" data-k="days" data-v="custom">Рассчитать</button></div>
         </div>
         <div class="quiz-result" hidden>
           <div class="eyebrow" style="margin-bottom:.4rem">Ваш комплект</div>
@@ -157,7 +141,7 @@
           <ul class="res-list"></ul>
           <div class="res-total"></div>
           <div style="display:flex;gap:.6rem;flex-wrap:wrap;margin-top:14px"><a class="btn btn-primary" data-phone="link" href="tel:+79919377744">Уточнить наличие</a><a class="btn btn-ghost" href="prices.html#calc">Открыть калькулятор</a></div>
-          <p class="fineprint">Подбор предварительный. Наличие и окончательную настройку уточняйте у мастера.</p>
+          <p class="fineprint">Наличие размеров уточните перед поездкой.</p>
           <button type="button" class="quiz-again">↺ Начать заново</button>
         </div>
         <div class="quiz-progress"><i></i></div>
@@ -166,10 +150,10 @@
   </div>
 </section>
 
-<section class="section" style="padding-top:0">
+<section class="section">
   <div class="wrap">
     <div class="about">
-      <div class="photo" data-ph><picture><source srcset="img/photos/rental-facade-20261210.webp" type="image/webp"><img width="1168" height="880" src="img/photos/rental-facade-20261210.jpg" alt="Фасад проката ZSKI; изображение обработано" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><small class="muted">Изображение фасада обработано</small></div>
+      <div class="photo" data-ph><picture><source srcset="img/photos/speed-20261227/rental-facade-20261210-480.webp 480w, img/photos/speed-20261227/rental-facade-20261210-720.webp 720w, img/photos/speed-20261227/rental-facade-20261210-960.webp 960w, img/photos/rental-facade-20261210.webp 1168w" sizes="(max-width: 899px) max(128px, calc(100vw - 36px)), 560px" type="image/webp"><img loading="eager" fetchpriority="low" width="1168" height="880" src="img/photos/rental-facade-20261210.jpg" alt="Фасад проката ZSKI; изображение обработано" decoding="async" data-fallback ></picture><small class="muted">Изображение фасада обработано</small></div>
       <div>
         <span class="eyebrow">О нашем клубе</span>
         <h2>Прокат и мастерская ZSKI</h2>
@@ -184,12 +168,12 @@
     <span class="eyebrow">Фотоальбом</span>
     <h2 id="rental-album-title">Как выглядит прокат изнутри</h2>
     <div class="album" style="margin-top:22px">
-      <figure data-ph><picture><source srcset="img/photos/rental-counter-20261210.webp" type="image/webp"><img width="1280" height="639" src="img/photos/rental-counter-20261210.jpg" alt="Стойка выдачи лыж и сноубордов" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Стойка выдачи лыж и сноубордов</figcaption></figure>
-      <figure data-ph><picture><source srcset="img/photos/rental-boards-20261210.webp" type="image/webp"><img width="1280" height="960" src="img/photos/rental-boards-20261210.jpg" alt="Стеллажи со сноубордами и креплениями" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Стеллажи со сноубордами и креплениями</figcaption></figure>
-      <figure data-ph><picture><source srcset="img/photos/rental-skis-20261210.webp" type="image/webp"><img width="1280" height="1139" src="img/photos/rental-skis-20261210.jpg" alt="Стеллажи с горными лыжами" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Стеллажи с горными лыжами</figcaption></figure>
-      <figure data-ph><picture><source srcset="img/photos/rental-boots-20261210.webp" type="image/webp"><img width="1280" height="960" src="img/photos/rental-boots-20261210.jpg" alt="Стеллажи с горнолыжными ботинками" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Стеллажи с горнолыжными ботинками</figcaption></figure>
-      <figure data-ph><picture><source srcset="img/photos/rental-hall-20261210.webp" type="image/webp"><img width="1280" height="669" src="img/photos/rental-hall-20261210.jpg" alt="Зал проката со стойками выдачи и снаряжением" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Зал проката со стойками выдачи и снаряжением</figcaption></figure>
-      <figure data-ph><picture><source srcset="img/photos/service-machine.webp?v=202612011957" type="image/webp"><img width="1400" height="933" src="img/photos/service-machine.jpg?v=202612011957" alt="Станок SKI-сервиса" loading="lazy" fetchpriority="low" decoding="async" data-fallback ></picture><figcaption>Станок SKI-сервиса</figcaption></figure>
+      <figure data-ph><picture><source srcset="img/photos/speed-20261227/rental-counter-360.webp 360w, img/photos/speed-20261227/rental-counter-480.webp 480w, img/photos/speed-20261227/rental-counter-640.webp 640w, img/photos/speed-20261227/rental-counter-800.webp 800w, img/photos/current-20261227/rental-counter-960.webp 960w" sizes="(max-width: 999px) max(128px, calc((100vw - 48px) / 2)), 776px" type="image/webp"><img loading="eager" fetchpriority="low" src="img/photos/current-20261227/rental-counter-960.jpg" width="960" height="1280" alt="Сотрудник ZSKI у стойки выдачи лыж" decoding="async" data-fallback data-full-webp="img/photos/current-20261227/rental-counter-960.webp" style="object-position:58% 42%"></picture><figcaption>Сотрудник ZSKI у стойки выдачи лыж</figcaption></figure>
+      <figure data-ph><picture><source srcset="img/photos/speed-20261227/snowboards-360.webp 360w, img/photos/speed-20261227/snowboards-480.webp 480w, img/photos/speed-20261227/snowboards-640.webp 640w, img/photos/current-20261227/snowboards-960.webp 960w" sizes="(max-width: 699px) max(128px, calc((100vw - 48px) / 2)), (max-width: 999px) max(128px, calc((100vw - 60px) / 3)), 388px" type="image/webp"><img loading="eager" fetchpriority="low" src="img/photos/current-20261227/snowboards-960.jpg" width="960" height="1280" alt="Сноуборды с креплениями на стеллажах" decoding="async" data-fallback data-full-webp="img/photos/current-20261227/snowboards-960.webp" style="object-position:50% 46%"></picture><figcaption>Сноуборды с креплениями на стеллажах</figcaption></figure>
+      <figure data-ph><picture><source srcset="img/photos/speed-20261227/ski-racks-360.webp 360w, img/photos/speed-20261227/ski-racks-480.webp 480w, img/photos/speed-20261227/ski-racks-640.webp 640w, img/photos/current-20261227/ski-racks-960.webp 960w" sizes="(max-width: 699px) max(128px, calc((100vw - 48px) / 2)), (max-width: 999px) max(128px, calc((100vw - 60px) / 3)), 388px" type="image/webp"><img loading="eager" fetchpriority="low" src="img/photos/current-20261227/ski-racks-960.jpg" width="960" height="1280" alt="Ряды горных лыж и снаряжения" decoding="async" data-fallback data-full-webp="img/photos/current-20261227/ski-racks-960.webp" style="object-position:50% 50%"></picture><figcaption>Ряды горных лыж и снаряжения</figcaption></figure>
+      <figure data-ph><picture><source srcset="img/photos/speed-20261227/boots-360.webp 360w, img/photos/speed-20261227/boots-480.webp 480w, img/photos/speed-20261227/boots-640.webp 640w, img/photos/current-20261227/boots-960.webp 960w" sizes="(max-width: 699px) max(128px, calc((100vw - 48px) / 2)), (max-width: 999px) max(128px, calc((100vw - 60px) / 3)), 388px" type="image/webp"><img loading="eager" fetchpriority="low" src="img/photos/current-20261227/boots-960.jpg" width="960" height="1280" alt="Стеллажи с горнолыжными ботинками" decoding="async" data-fallback data-full-webp="img/photos/current-20261227/boots-960.webp" style="object-position:45% 42%"></picture><figcaption>Стеллажи с горнолыжными ботинками</figcaption></figure>
+      <figure data-ph><picture><source srcset="img/photos/speed-20261227/rental-hall-20261210-360.webp 360w, img/photos/speed-20261227/rental-hall-20261210-480.webp 480w, img/photos/speed-20261227/rental-hall-20261210-640.webp 640w, img/photos/rental-hall-20261210.webp 1280w" sizes="(max-width: 699px) max(128px, calc((100vw - 48px) / 2)), (max-width: 999px) max(128px, calc((100vw - 60px) / 3)), 388px" type="image/webp"><img loading="eager" fetchpriority="low" width="1280" height="669" src="img/photos/rental-hall-20261210.jpg" data-full-webp="img/photos/rental-hall-20261210.webp" alt="Зал проката со стойками выдачи и снаряжением" decoding="async" data-fallback ></picture><figcaption>Зал проката со стойками выдачи и снаряжением</figcaption></figure>
+      <figure data-ph><picture><source srcset="img/photos/speed-20261227/rental-fitting-20261210-360.webp 360w, img/photos/speed-20261227/rental-fitting-20261210-480.webp 480w, img/photos/speed-20261227/rental-fitting-20261210-640.webp 640w, img/photos/rental-fitting-20261210.webp 1280w" sizes="(max-width: 699px) max(128px, calc((100vw - 48px) / 2)), (max-width: 999px) max(128px, calc((100vw - 60px) / 3)), 388px" type="image/webp"><img loading="eager" fetchpriority="low" width="1280" height="960" src="img/photos/rental-fitting-20261210.jpg" data-full-webp="img/photos/rental-fitting-20261210.webp" alt="Общий вид зала примерки" decoding="async" data-fallback></picture><figcaption>Общий вид зала примерки</figcaption></figure>
     </div>
   </div>
 </section>
@@ -200,7 +184,7 @@
     <h2>Комплекты от 2 000 ₽ в день</h2>
     <p class="lead">Аксессуары и защита — от 500 ₽ в день. Полный прайс и калькулятор — на странице «Цены».</p>
     <div data-tabs>
-      <div class="price-tabs" role="tablist">
+      <div class="price-tabs" role="tablist" aria-label="Цены по категориям">
         <button class="tab" role="tab" data-tab="ski" aria-selected="true">Горные лыжи</button>
         <button class="tab" role="tab" data-tab="snowboard" aria-selected="false">Сноуборд</button>
         <button class="tab" role="tab" data-tab="extras" aria-selected="false">Защита</button>
@@ -230,11 +214,23 @@
         </ol>
       </div>
       <div class="gallery even" style="grid-template-columns:1fr 1fr">
-        <figure data-ph><picture><source srcset="img/photos/card-20261224/rental-fitting-20261210.webp 640w, img/photos/rental-fitting-20261210.webp 1280w" sizes="(max-width: 639px) calc((100vw - 48px) / 2), (max-width: 1199px) calc((100vw - 78px) / 4), 281px" type="image/webp"><img width="1280" height="960" src="img/photos/rental-fitting-20261210.jpg" alt="Зал примерки с лавками" loading="eager" fetchpriority="auto" data-full-webp="img/photos/rental-fitting-20261210.webp" decoding="async" data-fallback ></picture><figcaption>Зал примерки с лавками</figcaption></figure>
-        <figure data-ph><picture><source srcset="img/photos/card-20261224/rental-wall-20261210.webp 640w, img/photos/rental-wall-20261210.webp 1280w" sizes="(max-width: 639px) calc((100vw - 48px) / 2), (max-width: 1199px) calc((100vw - 78px) / 4), 281px" type="image/webp"><img width="1280" height="960" src="img/photos/rental-wall-20261210.jpg" alt="Лыжи вдоль стены в зале проката" loading="eager" fetchpriority="auto" data-full-webp="img/photos/rental-wall-20261210.webp" decoding="async" data-fallback ></picture><figcaption>Лыжи вдоль стены в зале проката</figcaption></figure>
-        <figure data-ph><picture><source srcset="img/photos/card-20261224/helmets.webp 640w, img/photos/helmets.webp?v=202612011957 1200w" sizes="(max-width: 639px) calc((100vw - 48px) / 2), (max-width: 1199px) calc((100vw - 78px) / 4), 281px" type="image/webp"><img width="1400" height="933" src="img/photos/helmets.jpg?v=202612011957" alt="Шлемы и маски" loading="eager" fetchpriority="auto" data-full-webp="img/photos/helmets.webp?v=202612011957" decoding="async" data-fallback ></picture><figcaption>Шлемы и маски</figcaption></figure>
-        <figure data-ph><picture><source srcset="img/photos/card-20261224/technician.webp 640w, img/photos/technician.webp?v=202612011957 1200w" sizes="(max-width: 639px) calc((100vw - 48px) / 2), (max-width: 1199px) calc((100vw - 78px) / 4), 281px" type="image/webp"><img width="1400" height="933" src="img/photos/technician.jpg?v=202612011957" alt="Мастер SKI-сервиса за работой" loading="eager" fetchpriority="auto" data-full-webp="img/photos/technician.webp?v=202612011957" decoding="async" data-fallback ></picture><figcaption>Мастер SKI-сервиса за работой</figcaption></figure>
+        <figure data-ph><picture><source srcset="img/photos/speed-20261227/fitting-zone-360.webp 360w, img/photos/speed-20261227/fitting-zone-480.webp 480w, img/photos/speed-20261227/fitting-zone-640.webp 640w, img/photos/current-20261227/fitting-zone-960.webp 960w" sizes="(max-width: 799px) max(128px, calc((100vw - 48px) / 2)), 282px" type="image/webp"><img loading="eager" fetchpriority="low" src="img/photos/current-20261227/fitting-zone-960.jpg" width="960" height="1280" alt="Зона примерки с лавками" decoding="async" data-fallback data-full-webp="img/photos/current-20261227/fitting-zone-960.webp" style="object-position:50% 55%"></picture><figcaption>Зона примерки с лавками</figcaption></figure>
+        <figure data-ph><picture><source srcset="img/photos/speed-20261227/rental-wall-20261210-360.webp 360w, img/photos/speed-20261227/rental-wall-20261210-480.webp 480w, img/photos/speed-20261227/rental-wall-20261210-640.webp 640w, img/photos/rental-wall-20261210.webp 1280w" sizes="(max-width: 799px) max(128px, calc((100vw - 48px) / 2)), 282px" type="image/webp"><img loading="eager" fetchpriority="low" width="1280" height="960" src="img/photos/rental-wall-20261210.jpg" alt="Лыжи вдоль стены в зале проката" data-full-webp="img/photos/rental-wall-20261210.webp" decoding="async" data-fallback ></picture><figcaption>Лыжи вдоль стены в зале проката</figcaption></figure>
+        <figure data-ph><picture><source srcset="img/photos/speed-20261227/ski-selection-360.webp 360w, img/photos/speed-20261227/ski-selection-480.webp 480w, img/photos/speed-20261227/ski-selection-640.webp 640w, img/photos/current-20261227/ski-selection-960.webp 960w" sizes="(max-width: 799px) max(128px, calc((100vw - 48px) / 2)), 282px" type="image/webp"><img loading="eager" fetchpriority="low" src="img/photos/current-20261227/ski-selection-960.jpg" width="960" height="1280" alt="Лыжи разных моделей в прокате" decoding="async" data-fallback data-full-webp="img/photos/current-20261227/ski-selection-960.webp" style="object-position:50% 48%"></picture><figcaption>Лыжи разных моделей в прокате</figcaption></figure>
+        <figure data-ph><picture><source srcset="img/photos/speed-20261227/rental-counter-20261210-360.webp 360w, img/photos/speed-20261227/rental-counter-20261210-480.webp 480w, img/photos/speed-20261227/rental-counter-20261210-640.webp 640w, img/photos/rental-counter-20261210.webp 1280w" sizes="(max-width: 799px) max(128px, calc((100vw - 48px) / 2)), 282px" type="image/webp"><img loading="eager" fetchpriority="low" width="1280" height="639" src="img/photos/rental-counter-20261210.jpg" data-full-webp="img/photos/rental-counter-20261210.webp" alt="Зона выдачи инвентаря" decoding="async" data-fallback></picture><figcaption>Зона выдачи инвентаря</figcaption></figure>
       </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="sale" aria-labelledby="sale-title" style="padding-top:0;scroll-margin-top:88px">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2 id="sale-title">Распродажа лыж и сноубордов</h2>
+        <p>На постоянной основе продаём б/у снаряжение из проката. Позвоните, чтобы узнать цены и наличие.</p>
+      </div>
+      <a class="btn btn-primary" data-phone="link" href="tel:+79919377744" aria-label="Позвонить и узнать о распродаже">Позвонить</a>
     </div>
   </div>
 </section>
@@ -242,10 +238,7 @@
 <section class="section" id="ski-service-preview" aria-labelledby="ski-service-preview-title" style="padding-top:0;scroll-margin-top:96px">
   <div class="wrap">
     <div class="banner">
-      <picture>
-        <source srcset="img/photos/technician-2.webp?v=202612011957" type="image/webp">
-        <img src="img/photos/technician-2.jpg?v=202612011957" alt="Мастер ZSKI настраивает крепления на лыжах" width="1400" height="933" loading="lazy" fetchpriority="low" decoding="async">
-      </picture>
+      <picture><source srcset="img/photos/speed-20261227/service-ski-480.webp 480w, img/photos/speed-20261227/service-ski-640.webp 640w, img/photos/speed-20261227/service-ski-800.webp 800w, img/photos/current-20261227/service-ski-960.webp 960w" sizes="(max-width: 899px) max(128px, calc(100vw - 36px)), 680px" type="image/webp"><img loading="eager" fetchpriority="low" src="img/photos/current-20261227/service-ski-960.jpg" width="960" height="1280" alt="Мастер вручную готовит лыжи" decoding="async" data-fallback data-full-webp="img/photos/current-20261227/service-ski-960.webp" style="object-position:54% 61%"></picture>
       <div class="inner">
         <span class="eyebrow">SKI-сервис</span>
         <h2 id="ski-service-preview-title">Заточка, парафин, ремонт и хранение</h2>
@@ -262,16 +255,21 @@
     <h2>Куда поехать кататься</h2>
     <p class="lead">Из проката можно поехать в парк «Яхрома», Волен или Степаново. Ниже — трассы и особенности каждого склона.</p>
     <div class="grid grid-2" style="margin-top:28px">
-      <div class="card flat"><h3>Спортивный парк Яхрома</h3><p class="muted">Трассы общей протяжённостью 3,5 км в 46 км от МКАД, «Сумасшедший тобогган» длиной 850 м, тюбинг-парк, каток, два отеля и коттеджи.</p><a href="slopes.html#yahroma">Трассы парка «Яхрома»</a></div>
-      <div class="card flat"><h3>Волен и Степаново</h3><p class="muted">14 трасс в Волене от учебных до «чёрных», бордеркросс и тюбинг; в Степанове — 6 спокойных трасс с перепадом 110 м для новичков и семей.</p><a href="slopes.html#volen">Трассы Волена и Степанова</a></div>
+      <div class="card flat"><h3>Спортивный парк Яхрома</h3><p class="muted">Лыжные трассы, тюбинг и «Сумасшедший тобогган» длиной 750 м. Перед поездкой проверьте, какие склоны открыты.</p><a href="slopes.html#yahroma">Трассы парка «Яхрома»</a></div>
+      <div class="card flat"><h3>Волен и Степаново</h3><p class="muted">В Волене есть учебные склоны. За более длинными спусками можно поехать в Степаново.</p><a href="slopes.html#volen">Трассы Волена и Степанова</a></div>
     </div>
+    <a class="descent" href="intro.html" aria-label="Спуск к прокату — начать виртуальный спуск">
+      <img src="img/photos/intro-poster.webp" loading="lazy" width="960" height="540" alt="">
+      <span><small>Виртуальная прогулка</small><strong>Спуск к прокату</strong><span>Пять остановок на склоне. Выбирайте, куда свернуть.</span></span>
+      <b aria-hidden="true">▶</b>
+    </a>
   </div>
 </section>
 
 <section class="section" style="padding-top:0">
   <div class="wrap">
     <h2>Отзывы о ZSKI</h2>
-    <p class="lead">На момент проверки на Яндекс Картах: <span data-rating>5,0</span> из 5, <span data-rating-count>529</span> оценок.</p>
+    <p class="lead">Рейтинг на Яндекс Картах — 5,0 из 5 на 27 декабря 2026 года.</p>
     <a class="btn btn-ghost" href="https://yandex.com/maps/org/zski/35493323132/reviews/" target="_blank" rel="noopener">Читать отзывы на Яндекс Картах</a>
   </div>
 </section>
@@ -284,7 +282,7 @@
       <details><summary>Когда вы работаете?</summary><p>Пн–чт: 10:00–22:00; пт–сб: 09:00–02:00 следующего дня; вс: 09:00–00:00. Время московское. Прокат работает в зимний сезон — с 1 декабря до середины апреля. В межсезонье принимаем инвентарь на консервацию и хранение по договорённости.</p></details>
       <details><summary>Где вы находитесь и как вас найти?</summary><p>Московская область, Дмитровский муниципальный округ, Яхрома, рядом с СНТ Каменка 2. Точная точка и маршрут есть на странице <a href="contacts.html">«Контакты»</a>.</p></details>
       <details><summary>Как уточнить наличие комплекта?</summary><p>Позвоните в прокат перед поездкой, чтобы уточнить наличие снаряжения нужного размера.</p></details>
-      <details><summary>Какой залог нужен для проката?</summary><p>Документ, удостоверяющий личность, либо 15 000 ₽ наличными за комплект. Денежный залог не входит в стоимость проката.</p></details>
+      <details><summary>Какой залог нужен для проката?</summary><p>Документ, удостоверяющий личность, или 15 000 ₽ наличными.</p></details>
       <details><summary>Что входит в комплект?</summary><p>Горнолыжный комплект — лыжи, ботинки и палки. Сноубордический — доска и ботинки. Шлем, маску и перчатки можно добавить отдельно. Любую позицию можно взять и по отдельности.</p></details>
       <details><summary>Есть ли детские размеры?</summary><p>Да, в наличии детские шлемы и защита. Наличие детских лыж и ботинок нужного размера уточняйте по телефону — в сезон они разбираются быстро.</p></details>
       <details><summary>Можно ли оплатить картой?</summary><p>Да, принимаем наличные и банковские карты.</p></details>
@@ -299,6 +297,7 @@
       <div>
         <span class="eyebrow">Контакты</span>
         <h2>Ждём вас в Яхроме</h2>
+        <p><a href="contacts.html#drive">Ориентиры, 2ГИС и видео подъезда</a></p>
         <ul class="contact-list" style="margin-top:22px">
           <li><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2z"/></svg></div><div><a data-phone href="tel:+79919377744">+7 (991) 937-77-44</a><br><span class="muted">звоните</span></div></li>
 
@@ -360,13 +359,278 @@
 </dialog>
 <script src="js/analytics-config-20261210-prod.js" defer></script>
 <script src="js/analytics-20261213-route1.js" defer></script>
-<script src="js/data.js?v=202612011957" defer></script>
-<script src="js/hours-zski-20261207.js" defer></script>
+<script src="js/data.js?v=20261227-r5b" defer></script>
+<script src="js/hours-zski-20261207.js?v=20261227-r5" defer></script>
 <script src="js/drive-links.js?v=202612011957" defer></script>
 <script src="js/route-video.js?v=20261224-photo1" defer></script>
 <script src="js/connectivity.js?v=202612011957" defer></script>
-<script src="js/gallery.js?v=20261224-photo2" defer></script>
-<script src="js/main.js?v=202612011957" defer></script>
+<script src="js/gallery.js?v=20261227-r4" defer></script>
+<script type="application/json" id="rental-tariffs-fallback">[{"id":"ski-set","name":"Комплект горных лыж","price":2000},{"id":"ski","name":"Горные лыжи","price":1000},{"id":"ski-boots","name":"Горнолыжные ботинки","price":1000},{"id":"poles","name":"Горнолыжные палки","price":500},{"id":"sb-set","name":"Сноубордический комплект","price":2000},{"id":"sb","name":"Сноуборд","price":1000},{"id":"sb-boots","name":"Сноубордические ботинки","price":1000},{"id":"kids-equipment","name":"Детское оборудование","price":1500},{"id":"helmet","name":"Шлем","price":500},{"id":"mask","name":"Маска","price":500},{"id":"gloves","name":"Перчатки","price":500}]</script>
+<script src="js/rental-r5.js?v=5d1" defer></script>
+<script id="zski-rental-recovery">
+window.addEventListener("DOMContentLoaded",()=>{if(!window.ZSKIRentalReady){
+/* Выбор остаётся в браузере. Тарифы берём только из каталога. */
+(() => {
+  'use strict';
+  if (window.ZSKIRentalReady) return;
+  const phrase = 'Документ, удостоверяющий личность, или 15 000 ₽ наличными';
+  const cashPerSet = 15000;
+  const idsExpected = ['ski-set','ski','ski-boots','poles','sb-set','sb','sb-boots','kids-equipment','helmet','mask','gloves'];
+  function valid(list) {
+    return Array.isArray(list) && list.length===idsExpected.length && idsExpected.every(id=>list.filter(i=>i.id===id && typeof i.name==='string' && i.name && Number.isSafeInteger(i.price) && i.price>0).length===1);
+  }
+  function fromPriceRows() {
+    return [...document.querySelectorAll('li[data-rental-item]')].map(row=>{
+      const title=row.querySelector('.name'),price=row.querySelector('.price');
+      if (!title || !price) return {};
+      const raw=[...price.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('');
+      const amount=raw.trim().replace(/ /g,' ').match(/^([0-9 ]+) ₽$/);
+      return {id:row.dataset.rentalItem,name:[...title.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join('').trim(),price:amount?Number(amount[1].replace(/ /g,'')):NaN};
+    });
+  }
+  const data = window.ZSKI;
+  let items = data?.rental ? Object.values(data.rental).flatMap(group=>group.items) : [];
+  if (!valid(items)) {
+    items = fromPriceRows();
+    if (!valid(items)) {
+      try { items=JSON.parse(document.querySelector('#rental-tariffs-fallback')?.textContent || '[]'); } catch {items=[];}
+    }
+  }
+  if (!valid(items)) {const message=document.querySelector('[data-calc-error]');if(message)message.hidden=false;return;}
+  const phone = data?.phone || '+7 (991) 937-77-44';
+  const $ = selector => document.querySelector(selector);
+  const rub = n => n.toLocaleString('ru-RU') + '\u00a0₽';
+  const daysLabel = n => n + (n === 1 ? ' день' : n < 5 ? ' дня' : ' дней');
+  const validDays = n => Number.isInteger(n) && n >= 1 && n <= 14;
+  // Store the latest draft in the current tab, not in repeated History API writes.
+  // History keeps only an entry identifier. Each distinct visit has its own draft.
+  const entryField = 'zskiRentalEntryV1';
+  const savedEntry = history.state?.[entryField];
+  let entry = typeof savedEntry === 'string' && /^[a-zA-Z0-9-]+$/.test(savedEntry)
+    ? savedEntry : (globalThis.crypto?.randomUUID?.() || Date.now().toString(36)+'-'+Math.random().toString(36).slice(2));
+  const slot = part => 'zski-rental-v1:' + entry + ':' + part;
+  const recall = part => {
+    try {
+      if (savedEntry) return JSON.parse(sessionStorage.getItem(slot(part)) || 'null');
+      // Migrate the preceding R5C history record once; never prefer it to the latest draft.
+      return history.state?.[part] ?? null;
+    } catch { return null; }
+  };
+  const remember = (part, value, url = location.href) => {
+    try { sessionStorage.setItem(slot(part),JSON.stringify(value)); }
+    catch { try { sessionStorage.removeItem(slot(part)); } catch {} }
+    const target = new URL(url,location.href).href;
+    // Do not call replaceState for every quantity/day/choice change.
+    if (history.state?.[entryField] === entry && target === location.href) return;
+    try {
+      const state = {...history.state,[entryField]:entry};
+      delete state.rental; delete state.selection;
+      history.replaceState(state,'',target);
+    } catch {}
+  };
+  function el(tag, text, cls) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+  const pair = (title, price) => {
+    const row = el('li');
+    row.append(el('span',title),el('b',rub(price)));
+    return row;
+  };
+  function offer({type, level, days}) {
+    if (!validDays(days)) return null;
+    if (type === 'kids' && level === '') return ['kids-equipment'];
+    if (!['ski','snowboard'].includes(type) || !['new','mid','pro'].includes(level)) return null;
+    const ids = [type === 'ski' ? 'ski-set' : 'sb-set','helmet'];
+    if (level === 'new') ids.push('mask');
+    if (level !== 'pro') ids.push('gloves');
+    return ids;
+  }
+  function quiz(root) {
+    const result = $('.quiz-result');
+    const long = $('#long-stay');
+    const links = document.querySelectorAll('a[href="prices.html#calc"]');
+    function updateLinks(href) {links.forEach(link => {link.href = href;});}
+    let answer = {};
+    function step(n, focus = true) {
+      root.querySelectorAll('.quiz-step').forEach(s => s.hidden = Number(s.dataset.step) !== n);
+      result.hidden = n !== 4;
+      $('.quiz-progress i').style.width = (n - 1) * 100 / 3 + '%';
+      if (focus) {
+        const target = n === 4 ? $('.res-title') : root.querySelector('.quiz-step:not([hidden]) button');
+        if (n === 4) target.tabIndex = -1;
+        target.focus({preventScroll:true});
+        const rect = root.getBoundingClientRect();
+        if (rect.top < 80 || rect.bottom > innerHeight - 80) root.scrollIntoView({block:'start'});
+      }
+    }
+    function build(focus = true) {
+      const ids = offer(answer);
+      if (!ids) return step(1,focus);
+      const list = $('.res-list'), child = answer.type === 'kids';
+      const selected = ids.map(id => items.find(i => i.id === id));
+      const perDay = selected.reduce((n,i) => n + i.price,0);
+      const cost = perDay * answer.days;
+      $('.res-title').textContent = selected[0].name + (child ? '' : ' и защита');
+      list.replaceChildren(...selected.map(i => pair(i.name,i.price)));
+      if(!child) list.append(el('li','Шлем, маска и перчатки — платные аксессуары. Их можно убрать в калькуляторе.', 'tip'));
+      if(!child) list.append(el('li',phrase,'tip'));
+      const total = $('.res-total');
+      total.replaceChildren(el('small',rub(perDay)+' в день · '+daysLabel(answer.days)),el('div',rub(cost)));
+
+      // Фрагмент не уходит на сервер. Цены из ссылки не принимаем.
+      updateLinks('prices.html#calc=' + [answer.type,answer.level,answer.days].join(','));
+      remember('selection',answer);
+      step(4,focus);
+    }
+    root.addEventListener('click',event => {
+      if (event.target.closest('.quiz-again')) {
+        answer = {}; updateLinks('prices.html#calc'); long.value = '3'; remember('selection', null); step(1); return;
+      }
+      const b = event.target.closest('button[data-k]');
+      if (!b || b.closest('.quiz-step').hidden) return;
+      const value = b.dataset.v;
+      if (b.dataset.k === 'type') {
+        answer = {type:value,level:''}; step(value === 'kids' ? 3 : 2);
+      } else if (b.dataset.k === 'level') {
+        answer.level = value; step(3);
+      } else {
+        answer.days = Number(value === 'custom' ? long.value : value); build();
+      }
+    });
+    const savedSelection = recall('selection');
+    if (savedSelection && offer(savedSelection)) {
+      answer = savedSelection; build(false);
+    } else step(1,false);
+  }
+
+  function calculator(root) {
+    const range = $('#days'), list = $('.calc-items'), lines = $('[data-lines]');
+    const budget = $('.budget'), mobile = $('[data-mobile-total]');
+    const copy = $('[data-copy]'), status = $('[data-copy-result]'), fallback = root.querySelector('textarea');
+    const qty = Object.fromEntries(items.map(i => [i.id,0]));
+    const outputs = new Map();
+    const preset = /^#calc=(ski|snowboard|kids),(new|mid|pro|),([1-9]|1[0-4])$/.exec(location.hash);
+    const choice = preset && {type:preset[1],level:preset[2],days:Number(preset[3])};
+    const ids = choice && offer(choice);
+    let days = 1, description = '', depositMode = '';
+    const depositChoices = $('[data-deposit-options]'), depositDetail = $('[data-deposit-detail]');
+    const saved = recall('rental');
+    const restored = saved && validDays(saved.days);
+    if (restored) {
+      days = saved.days;
+      depositMode = ['document','cash'].includes(saved.depositMode) ? saved.depositMode : '';
+      for (const i of items) {
+        const n = saved.qty?.[i.id];
+        if (Number.isInteger(n) && n >= 0 && n <= 10) qty[i.id] = n;
+      }
+    } else if (ids) {
+      days = choice.days;
+      for (const id of ids) qty[id] = 1;
+    }
+    const share = el('button','Поделиться','btn btn-ghost btn-sm');
+    share.type = 'button';
+    if (navigator.share) copy.after(share);
+    share.addEventListener('click', async () => {
+      try { await navigator.share({text:description}); }
+      catch (e) { if (e.name !== 'AbortError') status.textContent='Скопируйте расчёт для отправки.'; }
+    });
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(description);
+        status.textContent = 'Расчёт скопирован. Его можно вставить в сообщение.';
+      } catch {
+        fallback.hidden = false; fallback.value = description;
+        fallback.focus(); fallback.select(); status.textContent = 'Скопируйте выделенный текст.';
+      }
+    });
+    for (const item of items) {
+      const row = el('div',undefined,'calc-item'), label = el('div'), controls = el('div',undefined,'qty');
+      row.dataset.id = item.id;
+      label.append(el('div',item.name,'name'),el('div',rub(item.price)+' / день','note muted'));
+
+      const output = el('output'); outputs.set(item.id, output);
+      const change = delta => {
+        const b = el('button',delta > 0 ? '+' : '−');
+        b.type = 'button'; b.dataset.d = delta;
+        b.setAttribute('aria-label',(delta > 0 ? 'Добавить: ' : 'Убрать: ') + item.name);
+        b.addEventListener('click',() => {
+          qty[item.id] = Math.min(10,Math.max(0,qty[item.id]+delta)); update();
+        });
+        return b;
+      };
+      controls.append(change(-1),output,change(1)); row.append(label,controls); list.append(row);
+    }
+    function update(){
+      const summary = [], basket = [];
+      let sum = 0;
+      for (const i of items) {
+        const n = qty[i.id], output = outputs.get(i.id);
+        output.value = String(n);
+        output.previousElementSibling.disabled = !n;
+        output.nextElementSibling.disabled = n === 10;
+        if (!n) continue;
+        const price = days * n * i.price;
+        sum += price; basket.push(pair(i.name+' × '+n,price));
+        summary.push(i.name+' × '+n+' — '+rub(price));
+      }
+      lines.replaceChildren(...basket);
+      if(!sum) lines.append(el('li','Добавьте снаряжение для расчёта.'));
+      $('[data-total]').textContent = rub(sum);
+      range.value = days;
+      range.setAttribute('aria-valuetext',daysLabel(days));
+      $('[data-days]').textContent = daysLabel(days);
+      const sets = qty['ski-set'] + qty['sb-set'];
+      budget.hidden = !sets;
+      depositChoices.hidden = !sets;
+      if (!sets) depositMode='';
+      for (const radio of depositChoices.querySelectorAll('input')) radio.checked = radio.value === depositMode;
+      depositDetail.textContent = depositMode==='cash' && sets ? 'Денежный залог за комплекты — '+rub(sets * cashPerSet)+' ('+sets+' × '+rub(cashPerSet)+')' : '';
+      if (sum) {
+        summary.push('Прокат — '+rub(sum));
+        if (sets && depositMode==='document') summary.push('Способ залога: документ.');
+        if (sets && depositMode==='cash') summary.push('Способ залога: наличные. '+depositDetail.textContent);
+      }
+      mobile.href = sum ? '#summary' : '#calc';
+      mobile.textContent = sum ? 'Прокат '+rub(sum) : 'Рассчитать';
+      description = ['ZSKI · '+daysLabel(days),...summary,'Расчёт предварительный. Наличие и условия — '+phone].join('\n');
+      copy.disabled = share.disabled = !sum;
+      fallback.hidden = true; fallback.value='';status.textContent = '';
+      remember('rental',{qty,days,depositMode},location.hash.startsWith('#calc=') ? '#calc' : location.href);
+    }
+    depositChoices.addEventListener('change',event=>{if (['document','cash'].includes(event.target.value)) {depositMode=event.target.value;update();}});
+    range.addEventListener('input',() => {days = Number(range.value);update();});
+    $('[data-reset]').addEventListener('click', () => {
+      for(const i of items) qty[i.id]=0;
+      days=1;depositMode='';update();$('#calc').scrollIntoView();
+    });
+    // Use the same history entry for both calculator anchors.
+    for (const link of [mobile,document.querySelector('[data-edit]')]) {
+      link.addEventListener('click',event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        remember('rental',{qty,days,depositMode},link.hash);
+        $(link.hash).scrollIntoView();
+      });
+    }
+    root.hidden=false; update();
+    if (ids && !restored) {
+      const target = matchMedia('(max-width:959px)').matches ? '#summary' : '#calc';
+      remember('rental',{qty,days,depositMode},target);
+      requestAnimationFrame(() => $(target).scrollIntoView({behavior:'instant'}));
+    }
+    window.addEventListener('pageshow',()=>{range.value=days;});
+  }
+  if ($('[data-quiz]')) quiz($('[data-quiz]'));
+  if ($('[data-calc]')) calculator($('[data-calc]'));
+  window.ZSKIRentalReady = true;
+})();
+
+}});
+</script>
+<script src="js/main.js?v=20261227-r5" defer></script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then((r)=>r.update()).catch(()=>{});});</script>
 <script src="js/video-exit-20261210.js" defer></script>
 </body>

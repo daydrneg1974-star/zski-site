@@ -1,0 +1,94 @@
+/* Главная и подбор */
+html{scroll-padding-top:140px;scroll-padding-bottom:var(--actionbar-height,0px)}
+.hero{min-height:clamp(520px,74svh,785px);align-items:center}
+.hero .wrap{padding-block:64px}
+.hero h1{font-size:clamp(2rem,4.05vw,4.2rem);max-width:12.5em;text-wrap:balance}
+.hero .lead{max-width:29em;color:white}
+.hero-media{inset:0 -21% 0 0}
+.hero-media picture{display:block;height:100%}
+.hero-media img{object-position:50% 45%;translate:none!important}
+.hero-media::after{background:linear-gradient(90deg,#0b1c35 0%,rgba(11,28,53,.88) 28%,rgba(11,28,53,.23) 66%,rgba(11,28,53,.1))}
+.hero-actions .btn{min-height:48px;justify-content:center}
+.hero .btn-ghost,.hero-badges .badge{background:#122742d9;border-color:#ffffff75;color:#fff}
+.descent{display:grid;grid-template-columns:minmax(110px,28%) 1fr auto;align-items:center;gap:clamp(18px,3vw,42px);padding-right:4%;margin:24px 0;overflow:hidden;text-decoration:none;border-radius:var(--radius);background:#102642;color:white}
+.descent img{width:100%;height:100%;min-height:165px;object-fit:cover}
+.descent>span{display:grid;gap:.4rem;padding:20px 0}
+.descent small{font-weight:800;color:#b8dcff}
+.descent strong{font:800 clamp(1.08rem,2vw,1.65rem)/1.25 var(--display)}
+.descent b{display:grid;place-items:center;border-radius:50%;width:54px;height:54px;background:#b51f19}
+.descent:hover b{background:#921911}
+.duration{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+.duration label{flex-basis:100%}
+.duration select{color:#132742;font:inherit;background:white;border-radius:12px;padding:10px;min-height:48px}
+.duration button{padding:.7rem 1rem}
+.res-total small{display:block}
+.quiz .res-list li.tip,.quiz .res-total small,.quiz .quiz-again,.band-navy .fineprint,.band-navy .calc-item .muted,.band-navy .calc-summary .muted,.band-navy .calc-summary ul{color:#dae6f5}
+.quiz-again{min-height:44px}
+.quiz button:focus-visible,.band-navy :focus-visible,.descent:focus-visible,.hero :focus-visible{outline:3px solid white;outline-offset:3px;box-shadow:0 0 0 6px #134775}
+.calc-summary .total,.res-total{white-space:normal;overflow-wrap:anywhere}
+.calc-summary{scroll-margin-top:10px;position:static}
+.budget{border-top:1px solid #ffffff61;padding-top:15px;margin-top:16px}
+.budget p,.budget strong{display:block;margin:0 0 10px}
+.budget:empty,[data-copy-result]:empty{display:none}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:15px 0 0}
+.tools .btn,.qty button{min-width:44px;min-height:44px}
+.qty button:disabled,.tools button:disabled{cursor:default;opacity:.65}
+.calc-summary textarea{width:100%;height:160px;color:#112543;background:#fff;font:inherit}
+#calc .days{flex-wrap:wrap}
+#calc .days input{min-width:75px;min-height:44px;max-width:100%}
+#calc .days strong{white-space:nowrap}
+#calc .calc-item{padding:14px}
+#calc .calc-item>div:first-child{flex:1 1 9rem}
+#calc .qty{margin-left:auto}
+#calc .calc-items{align-content:start}
+#calc .calc-summary{align-self:start}
+#calc .calc-summary li b{margin-left:auto}
+#calc .calc-summary [data-copy-result]{margin:10px 0}
+@media(min-width:960px) and (min-height:780px){#calc .calc-summary{position:sticky;top:140px}}
+@media(max-width:959px){
+  .hero h1{font-size:clamp(1.6rem,4.65vw,2.75rem)}
+  .hero .lead{max-width:24em}
+  .hero-media{right:-30%}
+  .actionbar{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .actionbar .btn{min-height:48px;text-align:center;white-space:normal;line-height:1.25}
+  .actionbar [data-mobile-total]{font-size:clamp(.82rem,3.6vw,1rem);font-variant-numeric:tabular-nums}
+}
+@media(max-width:680px){
+  .hero{min-height:0;align-items:end}
+  .hero .wrap{padding-top:clamp(195px,57vw,285px);padding-bottom:30px}
+  .hero-media{inset:0 0 auto;height:clamp(340px,91vw,450px)}
+  .hero-media img{object-position:54% 50%}
+  .hero-media::after{background:linear-gradient(180deg,transparent 20%,rgba(15,30,56,.76) 55%,var(--navy) 95%)}
+  .hero h1{font-size:clamp(1.55rem,6.9vw,2.3rem);max-width:100%}
+  .hero .lead{font-size:1rem}
+  .hero .eyebrow{font-size:.72rem;letter-spacing:.05em;color:#fff}
+  .hero-actions{gap:8px;margin-top:14px}
+  .hero-actions .btn{font-size:.93rem;padding:.7rem .8rem;flex:1 1 auto}
+  .hero-badges{gap:6px;margin-top:14px}
+  .hero-badges [data-status]{display:none}
+  .descent{grid-template-columns:1fr auto;gap:0 12px;padding:0}
+  .descent img{grid-column:1/-1;height:170px}
+  .descent>span{padding:18px}
+  .descent b{width:42px;height:42px;margin-right:14px}
+  #calc .calc-summary,.quiz{padding:18px}
+  #calc .calc-summary .total{font-size:1.65rem}
+  #calc .calc-item .name{overflow-wrap:anywhere}
+  #calc .qty{gap:4px}
+  .quiz .res-title,.quiz .res-total{overflow-wrap:anywhere}
+  .price-tabs .tab{padding:.55rem .8rem}
+}
+@media(max-width:370px){.actionbar .btn{font-size:.82rem}.actionbar .btn svg{display:none}}
+@media(max-height:500px){.topbar{position:relative}html{scroll-padding-top:10px}}
+
+.schedule-alert{background:#8d1915;color:white;text-align:center;font-weight:800;margin:0;padding:12px} .nav{height:auto;min-height:76px} .nav-status{white-space:normal;max-width:15em}
+.actionbar.under-hero{visibility:hidden;pointer-events:none}.hero-media::after{opacity:.89}.hero .eyebrow{color:#fff}
+
+.budget strong{font-size:1.05rem}
+#calc .budget p{font-size:.94rem}
+.topbar.scrolled{background:#fff}
+@media(min-width:960px){[data-edit]{display:none}}
+
+.deposit-options{border:1px solid currentColor;padding:.75rem;border-radius:.7rem;margin:.7rem 0;display:flex;flex-wrap:wrap;gap:.5rem 1rem}.deposit-options[hidden]{display:none}.deposit-options label{display:flex;align-items:center;gap:.35rem;min-height:44px;cursor:pointer}.deposit-options input{accent-color:#ba2119}.deposit-options legend{padding:0 .3rem;font-weight:700}
+
+/* Inset indicator: the parent quantity pill clips external outlines. */
+#calc .qty button:focus-visible{outline:3px solid #7cc8ff;outline-offset:-4px;box-shadow:none;border-radius:8px}

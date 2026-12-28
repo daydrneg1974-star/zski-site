@@ -13,6 +13,20 @@
       `<li><span class="d">${day}</span><strong>${clock(open)} – ${clock(close)}</strong></li>`).join("");
   });
 
+  // Исключение имеет начало и конец с указанием часового пояса.
+  let exception = null;
+  async function checkSchedule() {
+    if (document.hidden || location.protocol === 'file:') return;
+    try {
+      const response = await fetch('schedule.json',{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'});
+      if (!response.ok) return;
+      const value = await response.json();
+      const stamp = x => typeof x === 'string' && /[+-]\d\d:\d\d$/.test(x) ? Date.parse(x) : NaN;
+      const from = stamp(value.from), until = stamp(value.until);
+      exception = until > from && ['open','closed'].includes(value.status) ? {from,until,open:value.status==='open'} : null;
+      refresh();
+    } catch { /* Стандартный график остаётся доступен. */ }
+  }
   function refresh() {
     const now = Date.now();
     const moscow = new Date(now + 3 * hour);
@@ -25,21 +39,22 @@
     const todayOpen = time >= today.open && time < today.close;
     const open = !offSeason && (todayOpen || time < yesterday.close - 24);
 
+    const active = exception && now >= exception.from && now < exception.until;
+    const until = active ? new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}).format(exception.until) : '';
     let message = "Межсезонье";
-    if (open) {
-      message = todayOpen
-        ? `Сейчас открыто · сегодня работаем до ${clock(today.close)}`
-        : `Сейчас открыто · до ${clock(yesterday.close)}`;
-    } else if (!offSeason) {
-      message = time < today.open
-        ? `Сейчас закрыто · откроемся сегодня в ${clock(today.open)}`
-        : `Сейчас закрыто · откроемся завтра в ${clock(tomorrow.open)}`;
-    }
+    if (active) message = (exception.open ? 'Открыто до ' : 'Закрыто до ') + until;
+    else if (open) message = 'По графику до ' + clock(todayOpen ? today.close : yesterday.close);
+    else if (!offSeason) message = time < today.open ? 'По графику с ' + clock(today.open) :
+      now + (24-time+tomorrow.open)*hour >= end ? 'Сезон завершён' : 'Завтра с ' + clock(tomorrow.open);
+    document.querySelectorAll('[data-exception]').forEach(el => {
+      el.hidden = !active;
+      el.textContent = active ? 'Изменение графика. ' + message + ' (МСК).' : '';
+    });
 
     const intro = document.querySelector(".intro-host")?.shadowRoot;
     const badges = [...document.querySelectorAll("[data-status]"), ...(intro?.querySelectorAll("[data-status]") ?? [])];
     badges.forEach((badge) => {
-      const label = offSeason && badge.dataset.status !== "compact" ? `${message} · инвентарь принимаем на хранение` : message;
+      const label = offSeason && !active && badge.dataset.status !== "compact" ? `${message} · инвентарь принимаем на хранение` : message;
       if (badge.textContent !== label) {
         const text = document.createElement("span");
         text.textContent = label;
@@ -57,8 +72,10 @@
     setTimeout(tick, minute - Date.now() % minute);
   }
 
-  document.addEventListener("visibilitychange", () => { if (!document.hidden) refresh(); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) {refresh(); checkSchedule();} });
   addEventListener("pageshow", refresh);
   addEventListener("zski:intro-opened", refresh);
   tick();
+  checkSchedule();
+  setInterval(checkSchedule, 5 * minute);
 })();

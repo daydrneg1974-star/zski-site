@@ -18,13 +18,14 @@
 <link rel="preload" href="fonts/unbounded-800-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/manrope-500-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts/fonts.css?v=202612011957">
-<link rel="stylesheet" href="css/style-zski-20261207.css">
+<link rel="stylesheet" href="css/style-zski-20261207.css?v=20261227-r4">
 <link rel="stylesheet" href="css/contrast-20261211.css">
 <link rel="stylesheet" href="css/route-video.css?v=202612011957">
 <link rel="stylesheet" href="css/analytics-20261210-stats2.css">
 
 
 <link rel="stylesheet" href="css/small-screen-20261211.css">
+<link rel="stylesheet" href="css/rental-r5.css?v=5d1">
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
@@ -50,6 +51,7 @@
   </nav>
 </header>
 <main id="main">
+<p class="schedule-alert" data-exception role="status" hidden></p>
 
 <section class="page-head"><div class="wrap">
   <h1>Информация для клиентов</h1>
@@ -84,7 +86,7 @@
       <article class="card flat">
         <h2 style="font-size:1.3rem">Прокат оборудования</h2>
         <p class="muted">Цены на лыжи, сноуборды, детское оборудование, защиту и аксессуары. Калькулятор стоимости на несколько дней.</p>
-        <p>Залог — <strong>документ, удостоверяющий личность, либо 15 000 ₽ наличными за комплект</strong>.</p>
+        <p>Документ, удостоверяющий личность, или 15 000 ₽ наличными.</p>
         <a class="btn btn-ghost btn-sm" href="prices.html">Цены на прокат</a>
       </article>
       <article class="card flat">
@@ -107,7 +109,7 @@
       <h2 id="statistics-title">Политика обработки данных на сайте ZSKI</h2>
       <p>За обработку данных на zski.ru отвечает ИП Рябинина Наталья Владимировна. По вопросам о данных и порядке подачи запроса звоните в прокат: <a href="tel:+79919377744">+7 (991) 937-77-44</a>. Реквизиты владельца приведены <a href="#details">выше</a>.</p>
       <h3>Работа сайта</h3>
-      <p>На сайте нет регистрации, онлайн-оплаты и форм отправки заявок. Калькулятор считает стоимость в браузере и не отправляет выбранное снаряжение и количество дней. Кнопка звонка открывает приложение телефона. Эта политика описывает основной сайт, а не отдельный сервис бронирования или оформление проката на месте.</p>
+      <p>На сайте нет регистрации, онлайн-оплаты и форм отправки заявок. Калькулятор считает стоимость в браузере и не отправляет выбранное снаряжение и количество дней. Выбор и расчёт сохраняются в текущей вкладке браузера: в её истории и сеансовом хранилище (sessionStorage). При сбросе расчёта прежний выбор не восстанавливается. Если сеансовое хранилище недоступно, расчёт после обновления может не сохраниться. Кнопка копирования помещает расчёт в буфер обмена устройства. Если вы выберете «Поделиться», приложение для отправки выбираете вы. Кнопка звонка открывает приложение телефона. Эта политика описывает основной сайт, а не отдельный сервис бронирования или оформление проката на месте.</p>
       <p>Для работы, диагностики и защиты сайта хостинг получает технические сведения, в том числе IP-адрес, время запроса и адрес страницы. В Hoster.ru для журналов веб-сервера zski.ru установлена ротация за 7 дней. Это не срок хранения у Яндекса или в отдельных системах сетевой защиты.</p>
       <p>Встроенная карта Яндекса загружается только по нажатию. Ссылки на маршрут и погоду открывают внешний сервис или приложение. При открытии такого сервиса он обрабатывает запрос по своим правилам.</p>
       <h3>Необязательная статистика</h3>
@@ -180,13 +182,13 @@
 </dialog>
 <script src="js/analytics-config-20261210-prod.js" defer></script>
 <script src="js/analytics-20261210-stats2.js" defer></script>
-<script src="js/data.js?v=202612011957" defer></script>
-<script src="js/hours-zski-20261207.js" defer></script>
+<script src="js/data.js?v=20261227-r5b" defer></script>
+<script src="js/hours-zski-20261207.js?v=20261227-r5" defer></script>
 <script src="js/drive-links.js?v=202612011957" defer></script>
 <script src="js/route-video.js?v=202612011957" defer></script>
 <script src="js/connectivity.js?v=202612011957" defer></script>
-<script src="js/gallery.js?v=202612011957" defer></script>
-<script src="js/main.js?v=202612011957" defer></script>
+<script src="js/gallery.js?v=20261227-r4" defer></script>
+<script src="js/main.js?v=20261227-r5" defer></script>
 <script>if("serviceWorker"in navigator)addEventListener("load",()=>{navigator.serviceWorker.register("sw.js").then((r)=>r.update()).catch(()=>{});});</script>
 </body>
 </html>
