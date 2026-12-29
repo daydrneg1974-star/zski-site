@@ -8,8 +8,8 @@
   dialog.className = "lightbox";
   dialog.setAttribute("aria-label", "Просмотр фотографий ZSKI");
   dialog.innerHTML = '<button class="close" type="button" aria-label="Закрыть фотографии" autofocus>✕</button>' +
-    '<button class="prev" type="button" aria-label="Предыдущее фото">‹</button><img alt="">' +
-    '<button class="next" type="button" aria-label="Следующее фото">›</button><p class="cap" aria-live="polite"></p>';
+    '<img alt=""><div class="photo-tools"><button class="prev" type="button" aria-label="Предыдущее фото">‹</button>' +
+    '<p class="cap" aria-live="polite"></p><button class="next" type="button" aria-label="Следующее фото">›</button></div>';
   document.body.appendChild(dialog);
   const image = dialog.querySelector("img"), caption = dialog.querySelector(".cap");
   let index = 0, opener = null, overflow = "", loadGeneration = 0;
